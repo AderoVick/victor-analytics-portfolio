@@ -1,0 +1,8 @@
+pandas
+numpy
+matplotlib
+plotly
+jupyterlab
+pyjanitor
+pytest
+python-dotenv

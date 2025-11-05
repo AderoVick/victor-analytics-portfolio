@@ -1,0 +1,7 @@
+date,region,channel,product,units,unit_price,discount_pct
+2025-01-02,Nairobi,Online,Coffee Beans,120,6.5,0.05
+2025-01-03,Mombasa,Retail,Coffee Beans,80,6.5,0.0
+2025-01-04,Kisumu,Online,Tea Bags,150,4.0,0.1
+2025-01-05,Nairobi,Retail,Tea Bags,60,4.0,0.0
+2025-01-06,Eldoret,Online,Mugs,40,8.0,0.0
+2025-01-07,Nairobi,Online,Coffee Beans,140,6.5,0.02
