@@ -30,3 +30,7 @@ data/*
 Thumbs.db
 .vscode/
 .idea/
+
+!data/sales_report.csv
+.pytest_cache/
+.coverage

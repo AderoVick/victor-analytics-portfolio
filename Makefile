@@ -1,8 +1,14 @@
-init:
-	python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+PYTHON ?= python
+.PHONY: init report test lab
 
-lab:
-	. .venv/bin/activate && jupyter lab
+init:
+	$(PYTHON) -m pip install -r requirements-dev.txt
+
+report:
+	$(PYTHON) -m src.pipeline
 
 test:
-	. .venv/bin/activate && pytest -q
+	$(PYTHON) -m pytest -q
+
+lab:
+	$(PYTHON) -m jupyter lab

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retail revenue report · Victor Odhiambo Adero</title>
+<meta name="description" content="Explore simulated 2025 sales from four Kenyan regions. Reconcile gross sales, discounts and net revenue, then test a new discount limit.">
+<link rel="stylesheet" href="report.css"><script defer src="sales.js"></script><script defer src="report.js"></script>
+</head>
+<body>
+<header class="wrap"><a href="https://aderovick.github.io/portfolio/" class="brand"><span>VA</span>Victor Analytics</a>
+<nav><a href="./powerbi/">Power BI guide</a><a href="https://github.com/AderoVick/victor-analytics-portfolio">GitHub ↗</a></nav></header>
+<main class="wrap">
+<section class="head">
+<div><small>RETAIL &nbsp; / &nbsp; FY 2025 &nbsp; / &nbsp; SIMULATION</small><h1>From sales to revenue</h1>
+<p>See how discounts change the value of sales across four Kenyan regions.</p></div>
+<a class="download" id="download" hidden download>Export selection ↓</a></section>
+<div class="controls">
+<label>Period<select id="period"><option value="0">Full year</option><option value="1">Jan – Mar</option><option value="2">Apr – Jun</option><option value="3">Jul – Sep</option><option value="4">Oct – Dec</option></select></label>
+<label>Region<select id="region"><option value="">All regions</option></select></label>
+<label>Product<select id="product"><option value="">All products</option></select></label>
+<label>Channel<select id="channel"><option value="">All channels</option></select></label>
+<button id="reset">Reset filters</button></div>
+<p id="loading" role="status">Reading the sales ledger…</p>
+<div id="report" hidden>
+<section class="kpis" aria-live="polite"><div><span>Net revenue</span><strong id="net"></strong></div><div><span>Gross sales</span><strong id="gross"></strong></div><div><span>Discounts</span><strong id="discount"></strong></div><div><span>Units sold</span><strong id="units"></strong></div></section>
+<div class="grid"><article class="chart">
+<h2>Monthly sales</h2><div class="legend"><span>Net revenue</span><span>Discounts</span><span>Currency units</span></div>
+<div id="months"></div><p id="reading"></p>
+</article>
+<article><div class="row"><h2>Revenue mix</h2>
+<select id="group" aria-label="Group revenue by"><option value="region">Region</option><option value="product">Product</option><option value="channel">Channel</option></select></div>
+<div id="ranking"></div><p id="share"></p></article></div>
+<section class="scenario"><div><small>DISCOUNT SCENARIO</small><h2>What if discounts had a ceiling?</h2><p>Cap the discount on each sales line while keeping quantities and list prices fixed. This shows an accounting effect. Customer demand may also change.</p></div>
+<div><label for="limit">Maximum discount <output id="pct" for="limit"></output></label><input type="range" min="0" max="100" value="5" id="limit"><p id="affected"></p></div>
+<div aria-live="polite"><span>Revised net revenue</span><strong id="revised"></strong><p id="delta"></p></div></section>
+<details open><summary>Monthly reconciliation</summary><div class="scroll"><table><thead><tr><th>Month</th><th>Units</th><th>Gross</th><th>Discounts</th><th>Net</th><th>Discount rate</th></tr></thead><tbody id="rows"></tbody><tfoot id="total"></tfoot></table></div></details>
+<details><summary>Data and calculation notes</summary>
+<p>This fictional store records one line for each day, region, product and channel combination. Quantities represent units sold. A line can combine several purchases. Prices use generic currency units, with 100 cents per unit.</p>
+<p>Gross sales equal units times list price. We round each discount to the nearest cent, rounding half cents up. Net revenue is gross sales minus discounts. The effective discount rate divides total discounts by total gross sales. This dataset contains no costs, tax or returns.</p>
+<a href="data/sales_report.csv">Complete CSV ↓</a> &nbsp; <a href="https://github.com/AderoVick/victor-analytics-portfolio/tree/main/sql">SQL rollups ↗</a></details></div></main>
+<footer class="wrap"><a href="https://aderovick.github.io/">Victor Odhiambo Adero ↗</a><span>Sales analysis · Synthetic data</span></footer>
+</body></html>
