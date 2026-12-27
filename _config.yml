@@ -1,0 +1,7 @@
+# Supply page metadata while keeping powerbi/README.md as the guide source.
+title: Evenfield Analytics
+defaults:
+  - scope:
+      path: "powerbi"
+    values:
+      description: "Build a retail revenue dashboard in Power BI from a sample sales CSV. Use DAX to calculate discounts and reconcile net sales against the source totals."

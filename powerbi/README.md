@@ -78,3 +78,5 @@ Clear every slicer and compare with [the revenue notebook](../notebooks/01_explo
 Filter to November. The discount total should be **1,503.93 CU**. The [scenario notebook](../notebooks/02_viz_quickstart.ipynb) shows how a proposed cap changes line revenue if the original volumes are held fixed. The dataset has no order IDs or cost figures, so order value and margin cannot be derived.
 
 Save the report locally as `Retail Revenue.pbix`. To refresh after rebuilding the data, replace the source CSV at the same path and select **Refresh**.
+
+[Explore the interactive revenue report](https://aderovick.github.io/victor-analytics-portfolio/) · [Research data analysis services](https://aderovick.github.io/research-data-analysis/)
