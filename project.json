@@ -1,0 +1,20 @@
+{
+  "title": "Analytics Portfolio",
+  "summary": "A retail revenue report that reconciles a year of simulated sales from source lines to net revenue and tests a discount ceiling. A known-truth study shows that the report's constant-volume scenario gets the sign of the November promotion wrong, and compares four ways of measuring a promotion from the sales ledger; the report now asks how many units a smaller discount would lose.",
+  "category": "Research",
+  "websiteUrl": "https://aderovick.github.io/victor-analytics-portfolio/",
+  "appUrl": "https://aderovick.github.io/victor-analytics-portfolio/",
+  "paperUrl": "https://aderovick.github.io/victor-analytics-portfolio/paper.html",
+  "status": "Working paper",
+  "paperDoi": "",
+  "featured": false,
+  "topics": [
+    "Retail Analytics",
+    "Price Promotions",
+    "Causal Inference",
+    "Difference in Differences",
+    "Revenue Reporting",
+    "Simulation",
+    "Python"
+  ]
+}

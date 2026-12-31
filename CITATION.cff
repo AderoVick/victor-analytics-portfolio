@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software, its synthetic data or the findings, please cite it as below."
+title: "Victor Analytics Portfolio: retail revenue report"
+abstract: "A retail revenue report that reconciles a year of simulated sales from source lines to net revenue and tests a discount ceiling, with a known-truth evaluation of its discount scenario and of four ways of measuring a promotion from the sales ledger."
+authors:
+  - family-names: Adero
+    given-names: Victor Odhiambo
+    orcid: "https://orcid.org/0009-0004-9707-9954"
+version: 2.0.0
+date-released: 2026-12-31
+repository-code: "https://github.com/AderoVick/victor-analytics-portfolio"
+url: "https://aderovick.github.io/victor-analytics-portfolio/"
+license: MIT
+preferred-citation:
+  type: report
+  license: CC-BY-4.0
+  title: "Did the discount pay? A known-truth test of a retail report's discount scenario and of promotion estimates from its own sales ledger"
+  authors:
+    - family-names: Adero
+      given-names: Victor Odhiambo
+      orcid: "https://orcid.org/0009-0004-9707-9954"
+  year: 2026
+  url: "https://aderovick.github.io/victor-analytics-portfolio/paper.html"
+  institution:
+    name: "AderoVick working papers"
+keywords:
+  - price promotions
+  - discount analysis
+  - retail analytics
+  - promotion evaluation
+  - difference in differences
+  - holdout design
+  - channel switching
+  - simulation study
+  - revenue reporting

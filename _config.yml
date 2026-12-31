@@ -1,5 +1,21 @@
 # Supply page metadata while keeping powerbi/README.md as the guide source.
 title: Evenfield Analytics
+# The paper's sources and the study's scripts and outputs are not pages. paper.template.md
+# holds {{placeholders}} that Jekyll would try to render, so these folders stay out of the site.
+exclude:
+  - paper
+  - site
+  - experiments
+  - results
+  - deposit
+  - tests
+  - notebooks
+  - src
+  - sql
+  - Makefile
+  - requirements.txt
+  - requirements-dev.txt
+  - requirements-study.txt
 defaults:
   - scope:
       path: "powerbi"

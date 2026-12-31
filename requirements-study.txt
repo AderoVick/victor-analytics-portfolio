@@ -1,0 +1,4 @@
+# Extra packages for experiments/ (the study, figures, paper and PDF)
+-r requirements-dev.txt
+Markdown>=3.5,<4
+pypdf>=4,<8

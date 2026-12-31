@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brief: did the discount pay? | Victor Odhiambo Adero</title>
+  <meta name="description" content="A two-page summary of a known-truth test of a retail report: its constant-volume discount scenario got the November promotion's sign wrong, and simple estimates from the sales ledger failed in a busy week, under channel switching or with a dip after the promotion.">
+  <meta name="author" content="Victor Odhiambo Adero">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="{{base_url}}brief.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{base_url}}brief.html">
+  <meta property="og:title" content="Did the discount pay?">
+  <meta property="og:description" content="What a sales report's discount scenario gets wrong about a promotion, and which simple measurements from the sales ledger can be trusted.">
+  <meta property="og:image" content="{{base_url}}figures/fig1_ledger.png">
+  <meta property="og:image:alt" content="Online sales around the November promotion, and the promotion's true effect on net revenue against the report's constant-volume answer">
+  <meta property="article:published_time" content="{{date_iso}}">
+  <link rel="stylesheet" href="assets/paper.css">
+  <style>@media print { @page { size: A4; margin: 12mm 15mm 13mm; } body { font-size: 9.8pt; line-height: 1.45; } h2 { margin-top: .9rem; font-size: 12.5pt; } header.paper { padding: 0 0 .6rem; } .paper-figure img { max-height: 70mm; } ol.recs > li { margin-bottom: .25rem; } .tiles { margin: .8rem 0 .6rem; } }</style>
+</head>
+<body class="brief">
+<nav class="top" aria-label="Site">
+  <div class="wide">
+    <a class="brand" href="https://aderovick.github.io/"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 32 32"><path fill="#f1b671" d="M1 1h17v11H1zm21 0h9v18h-9zM1 16h8v15H1zm12 0h5v15h-5zm9 7h9v8h-9z"/></svg>AderoVick · Victor Odhiambo Adero</a>
+    <div class="links"><a href="index.html">Report</a><a href="paper.html">Paper</a><a href="paper.pdf">PDF</a><a class="wide-only" href="CITATION.bib" download>BibTeX</a></div>
+  </div>
+</nav>
+<main>
+  <header class="paper wrap">
+    <div class="kicker">Brief for retail managers, analysts and report builders</div>
+    <h1>Did the discount pay?</h1>
+    <div class="meta">From the working paper <a href="paper.html"><em>{{short_title}}</em></a> by <a href="https://aderovick.github.io/portfolio/">Victor Odhiambo Adero</a> · {{date_text}}</div>
+    <div class="publication-links no-print">{{doi_link}}<a href="paper.html">Full paper</a><a href="paper.pdf">PDF</a><a href="CITATION.bib" download>BibTeX</a><a href="{{repo_url}}">GitHub</a></div>
+  </header>
+
+  <section class="wrap">
+    <h2>The question</h2>
+    <p>Many sales reports have a "what if" control for discounts: cap the discount and see the revised revenue. The <a href="index.html">Victor Analytics retail report</a> is one. Such scenarios hold the number of units fixed, so a smaller discount can only add revenue. A manager who wants to know whether a promotion paid needs to know what would have sold without it. With real data nobody knows that. This study used the report's own sales generator, which can produce each year with and without its November promotion ({{promo_discount}}% off online for a week, with {{promo_lift}}% more units). The promotion's true effect is therefore known.</p>
+
+    <h2>What was tested</h2>
+    <p>{{years_total}} simulated years, each with and without the promotion, in four conditions: the report's generator, a <strong>busy week</strong> (everything sells more that week), <strong>channel switching</strong> (store customers buy online instead) and a <strong>dip</strong> (online sales fall for two weeks after the promotion). The report's rule was scored against four ways of measuring a promotion from daily sales: <strong>before and after</strong>, <strong>online vs retail</strong> over five weeks, <strong>online vs retail over the full year</strong> with a term for the weeks after, and a <strong>regional holdout</strong> that runs the promotion in two of the four regions.</p>
+
+    <div class="tiles">
+      <div class="tile"><strong>+{{ledger_true_delta}}</strong><span>CU of net revenue the promotion really added; the report's rule said it cost {{ledger_report_delta_abs}}</span></div>
+      <div class="tile"><strong>{{mean_busy_ba_22}}%</strong><span>before and after's average estimate of a {{promo_lift}}% lift when the promotion week was busy anyway</span></div>
+      <div class="tile"><strong>{{correct_base_holdout_22}}%</strong><span>of years in which a two-region holdout gave the right answer about a {{promo_lift}}% lift</span></div>
+    </div>
+
+    <h2>What we found</h2>
+    <ol class="recs">
+      <li><strong>Holding units fixed gets promotions backwards.</strong> The rule can only say that a discount cost money. It was right whenever a promotion lost money and wrong whenever one paid, in all {{years_total}} years.</li>
+      <li><strong>Before and after is fooled by busy weeks.</strong> A {{busy_surge}}% surge in the promotion week pushed its estimate of a {{promo_lift}}% lift to {{mean_busy_ba_22}}%. In a busy season it said a promotion with no effect had paid in {{correct_busy_ba_0_wrong}}% of years.</li>
+      <li><strong>Comparing online with stores works, unless customers switch.</strong> The comparison was unbiased under busy weeks. When stores lost {{switch_share}}% of their units to the promotion, it overstated the lift by {{bias_switch_did_22}} points and said the promotion paid in almost every year, when in fact it lost {{truedelta_switch_abs}} CU.</li>
+      <li><strong>A dip afterwards is invisible if you stop at the promotion week.</strong> With online sales {{dip_share}}% lower for two weeks, the promotion lost money at every lift studied. Only the full-year comparison and the holdout said so.</li>
+      <li><strong>A holdout is robust but needs more data.</strong> It was unbiased in every condition, but its error was nearly three times that of the channel comparison. With one week and two regions, it was right about a {{promo_lift}}% lift in {{correct_base_holdout_22}}% of years.</li>
+    </ol>
+
+    <figure class="paper-figure">
+      <img src="figures/fig1_ledger.png" alt="Two panels. Left: daily online net revenue around the promotion, with a dashed line showing the same days without it, {{gap_min}} to {{gap_max}} CU lower each day. Right: the promotion's change in net revenue rises through zero at the break-even lift of {{break_even}}%, while the report's rule stays below zero at every lift; at {{promo_lift}}% the truth is +{{ledger_true_delta}} and the rule says {{ledger_report_delta}}.">
+      <figcaption>Left: the published ledger's online sales, with and without the promotion. Right: what the promotion added at each true lift (black) and what the report's constant-volume rule says (grey, dashed).</figcaption>
+    </figure>
+
+    <h2>What to do</h2>
+    <ul>
+      <li>Do not read a constant-volume scenario as an answer to whether a discount paid. Ask how many units a smaller discount would lose; the report now does.</li>
+      <li>Work out the break-even before the promotion: {{promo_discount}}% off needs {{break_even_list}}% more units just to keep revenue at list prices.</li>
+      <li>Compare with a series the promotion does not touch, and check that it really does not. Then look at the weeks after.</li>
+      <li>Hold out regions or stores when you can, and plan for enough of them, or several promotions, to get a clear answer.</li>
+    </ul>
+
+    <h2>Caveats</h2>
+    <p>All data are synthetic, from the report's own generator and three departures chosen to be plausible. Real sales are noisier, and the data have no costs, so the study measures net revenue, not profit. The code reruns every number.</p>
+
+    <div class="cta">
+      <p><strong>Evaluating promotions from your own sales data?</strong> <a href="index.html">Try the report</a>, <a href="{{repo_url}}">get the code</a> or <a href="https://aderovick.github.io/#contact">contact Victor</a> to adapt it to your business.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">© 2026 <a href="https://aderovick.github.io/portfolio/">Victor Odhiambo Adero</a>. Paper, figures and data CC BY 4.0; code MIT. · <a href="{{repo_url}}">Source on GitHub</a></div>
+</footer>
+</body>
+</html>

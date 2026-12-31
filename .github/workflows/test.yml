@@ -5,11 +5,15 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.12', '3.13']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: ${{ matrix.python-version }}
           cache: pip
       - run: python -m pip install -r requirements-dev.txt
       - run: python -m pytest -q
@@ -17,3 +21,18 @@ jobs:
       - run: git diff --exit-code -- data/sales_report.csv
       - run: node --test tests/report.test.js
       - run: node --check report.js
+  study:
+    # Recomputes the paper's numbers from the committed study output and stops if any
+    # claim in the paper no longer holds (build_paper.py runs its checks before writing).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements-study.txt
+      - run: python -m compileall -q experiments
+      - run: python experiments/study.py --quick --out "$RUNNER_TEMP/quick"
+      - run: python experiments/summarize.py
+      - run: python experiments/build_paper.py

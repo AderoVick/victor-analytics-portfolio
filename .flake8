@@ -1,0 +1,6 @@
+[flake8]
+max-line-length = 120
+exclude = .venv,__pycache__,.pytest_cache
+# The README text block in build_paper.py is Markdown, kept on one line per row
+per-file-ignores =
+    experiments/build_paper.py:E501

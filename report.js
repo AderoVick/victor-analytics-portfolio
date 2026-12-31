@@ -8,12 +8,18 @@ const names=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','
 let rows,selection,headers,downloadUrl;
 function label(id,value){el(id).textContent=value;}
 function scenario(){
-  const cap=Number(el('limit').value);
-  const v=aggregate(selection,cap);
+  const cap=Number(el('limit').value),loss=Number(el('loss').value);
+  const v=aggregate(selection,cap,loss);
   label('pct',cap+'%');
+  label('losspct',loss+'%');
   label('affected',count(v.changed)+' of '+count(selection.length)+' sales lines affected.');
   label('revised',currency(v.scenario));
-  label('delta','Increase of '+currency(v.scenario-v.net)+' at constant volume.');
+  const change=v.scenario-v.net;
+  const volume=loss?' if capped lines sell '+loss+'% fewer units':' at constant volume';
+  label('delta',v.changed?(change<0?'Decrease of ':'Increase of ')+currency(Math.abs(change))+volume+'.':'No change.');
+  const be=breakEvenLoss(v);
+  label('breakeven',be===null?'No line has a discount above this cap.':
+    'The cap adds net revenue only if capped lines lose less than '+(100*be).toFixed(1)+'% of their units.');
 }
 function rank(){
   const items=grouped(selection,el('group').value).sort((a,b)=>b.net-a.net);
@@ -84,11 +90,11 @@ async function init(){
   });
   for(const k of dims)for(const opt of [...new Set(rows.map(r=>r[k]))].sort())el(k).add(new Option(opt,opt));
   for(const k of ['period',...dims])el(k).onchange=render;
-  el('limit').oninput=scenario;
+  el('limit').oninput=el('loss').oninput=scenario;
   el('group').onchange=rank;
   el('reset').onclick=()=>{
     for(const id of [...dims,'period','group'])el(id).selectedIndex=0;
-    el('limit').value=5;render();
+    el('limit').value=5;el('loss').value=0;render();
   };
   render();
   el('loading').hidden=true;el('report').hidden=false;

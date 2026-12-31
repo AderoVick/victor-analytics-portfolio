@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Did the discount pay? A known-truth test of a retail report's discount scenario and of promotion estimates from its own sales ledger | Victor Odhiambo Adero</title>
+  <meta name="description" content="Retail revenue reports often include a &quot;what if&quot; control for discounts: cap the discount and see the revised revenue. Such scenarios usually hold the number of units fixed. That answers an accounting question, but not the one a manager is asking, which is whether a discount paid.">
+  <meta name="author" content="Victor Odhiambo Adero">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://aderovick.github.io/victor-analytics-portfolio/paper.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aderovick.github.io/victor-analytics-portfolio/paper.html">
+  <meta property="og:title" content="Did the discount pay? A known-truth test of a retail report's discount scenario and of promotion estimates from its own sales ledger">
+  <meta property="og:description" content="Retail revenue reports often include a &quot;what if&quot; control for discounts: cap the discount and see the revised revenue. Such scenarios usually hold the number of units fixed. That answers an accounting question, but not the one a manager is asking, which is whether a discount paid.">
+  <meta property="og:image" content="https://aderovick.github.io/victor-analytics-portfolio/figures/fig1_ledger.png">
+  <meta property="og:image:alt" content="Online sales around the November promotion, and the promotion's true effect on net revenue against the report's constant-volume answer">
+  <meta property="article:published_time" content="2026-12-31">
+  <meta name="citation_title" content="Did the discount pay? A known-truth test of a retail report's discount scenario and of promotion estimates from its own sales ledger">
+  <meta name="citation_author" content="Adero, Victor Odhiambo">
+  <meta name="citation_author_orcid" content="https://orcid.org/0009-0004-9707-9954">
+  <meta name="citation_publication_date" content="2026/12/31">
+  <meta name="citation_technical_report_institution" content="AderoVick working papers">
+  <meta name="citation_language" content="en">
+  <meta name="citation_abstract_html_url" content="https://aderovick.github.io/victor-analytics-portfolio/paper.html">
+  <meta name="citation_fulltext_html_url" content="https://aderovick.github.io/victor-analytics-portfolio/paper.html">
+  <meta name="citation_pdf_url" content="https://aderovick.github.io/victor-analytics-portfolio/paper.pdf">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://aderovick.github.io/victor-analytics-portfolio/paper.html#paper",
+  "name": "Did the discount pay? A known-truth test of a retail report's discount scenario and of promotion estimates from its own sales ledger",
+  "headline": "Did the discount pay?",
+  "url": "https://aderovick.github.io/victor-analytics-portfolio/paper.html",
+  "datePublished": "2026-12-31",
+  "author": {
+    "@type": "Person",
+    "@id": "https://aderovick.github.io/portfolio/#victor",
+    "name": "Victor Odhiambo Adero",
+    "sameAs": "https://orcid.org/0009-0004-9707-9954"
+  },
+  "inLanguage": "en",
+  "creativeWorkStatus": "Working paper",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://aderovick.github.io/victor-analytics-portfolio/paper.pdf"
+  },
+  "isBasedOn": "https://github.com/AderoVick/victor-analytics-portfolio",
+  "image": "https://aderovick.github.io/victor-analytics-portfolio/figures/fig1_ledger.png"
+}
+  </script>
+  <link rel="alternate" type="application/pdf" href="paper.pdf" title="PDF version">
+  <link rel="stylesheet" href="assets/paper.css">
+</head>
+<body>
+<nav class="top" aria-label="Site">
+  <div class="wide">
+    <a class="brand" href="https://aderovick.github.io/"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 32 32"><path fill="#f1b671" d="M1 1h17v11H1zm21 0h9v18h-9zM1 16h8v15H1zm12 0h5v15h-5zm9 7h9v8h-9z"/></svg>AderoVick · Victor Odhiambo Adero</a>
+    <div class="links"><a href="index.html">Report</a><a href="brief.html">Brief</a><a href="paper.pdf">PDF</a><a class="wide-only" href="CITATION.bib" download>BibTeX</a><a class="wide-only" href="https://aderovick.github.io/research/">All research</a></div>
+  </div>
+</nav>
+<main class="wrap">
+  <article class="paper-body">
+<h1 id="did-the-discount-pay-a-known-truth-test-of-a-retail-reports-discount-scenario-and-of-promotion-estimates-from-its-own-sales-ledger">Did the discount pay? A known-truth test of a retail report's discount scenario and of promotion estimates from its own sales ledger</h1>
+<p><strong>Victor Odhiambo Adero</strong> · Independent researcher · ORCID <a href="https://orcid.org/0009-0004-9707-9954">0009-0004-9707-9954</a><br />
+Working paper · 31 December 2026 · Simulation study with known truth<br />
+<a href="https://aderovick.github.io/victor-analytics-portfolio/">Live report</a> · <a href="https://github.com/AderoVick/victor-analytics-portfolio">Code and data</a></p>
+<h2 id="abstract">Abstract</h2>
+<p>Retail revenue reports often include a "what if" control for discounts: cap the discount and see the revised revenue. Such scenarios usually hold the number of units fixed. That answers an accounting question, but not the one a manager is asking, which is whether a discount paid. I test an open-source retail revenue report on synthetic sales from its own data generator. I extended the generator so that every simulated year comes with the same year without its late-November online promotion, which makes the promotion's true effect known. On the report's published ledger, the promotion (12.5% off, 22% more units) added 462.55 currency units (CU) of net revenue, but the report's constant-volume rule said it cost 843.22. A rule that holds units fixed can never find that a discount paid, and in 75,200 simulated years it never did. I then compare four ways of answering the question from the sales ledger: before and after, a five-week comparison of online with retail sales, a full-year comparison with a term for the two weeks after the promotion, and a design that runs the promotion in two regions only. All four were close to the truth in the report's own generator, but three of them failed in some conditions. A busy week inflated the before-and-after estimate of a 22% lift to 55.4%. Customers moving from retail to online inflated the channel comparisons to 35.7%, so they said the promotion paid in almost every year, although it did not. A dip in the two weeks after the promotion fooled every method that stopped at the promotion week. Only the regional holdout was unbiased in every condition. However, its error was nearly three times that of the channel comparison, and it was right about whether a 22% lift paid in 71.1% of years. The report now asks how many units a capped line would lose and shows the loss at which a discount ceiling stops adding revenue. All data are synthetic.</p>
+<p><strong>Keywords</strong> · price promotions, discount analysis, retail analytics, promotion evaluation, difference in differences, holdout design, channel switching, post-promotion dip, simulation study, revenue reporting</p>
+<h2 id="1-introduction">1. Introduction</h2>
+<p>A small retailer that runs a promotion soon wants to know whether it paid. The answer is rarely in the sales report. A typical report reconciles the books: units times list price gives gross sales, minus discounts gives net revenue, by month, region, channel and product. Many reports add a scenario control, such as a slider that caps the discount on each sales line and shows the revenue the business would have booked. The scenario is easy to build and easy to read. It is also easy to misread. It holds the number of units fixed, so a smaller discount can only add revenue. If a discount brought in customers who would not otherwise have bought, the scenario counts that revenue as lost to the discount rather than earned by it.</p>
+<p>Marketing research has long separated the sales bump from a promotion into its sources. Some extra units are bought by customers who would have bought another brand, at another time, in another store or through another channel. Others are genuinely new purchases (Blattberg, Briesch and Fox 1995; van Heerde, Gupta and Wittink 2003). Promotions can also pull sales forward, leaving a dip in the weeks after (van Heerde, Leeflang and Wittink 2000; Macé and Neslin 2004). For the retailer, the gain from a promotion is far from guaranteed (Srinivasan et al. 2004; Ailawadi et al. 2006). Measuring it needs a counterfactual: what the same customers would have bought without the promotion. Large retailers estimate this with experiments or with models built on rich scanner data. A small business has its own sales ledger and the report built on it.</p>
+<p>This paper asks what such a business can learn from that ledger, and how badly the report's own scenario can mislead. The object of study is the Victor Analytics retail revenue report, an open-source case study. It takes 8,760 simulated sales lines for 2025 (365 days, four Kenyan regions, two channels and three products) through a Python pipeline, an SQLite database, a browser report and a Power BI guide. Its generator includes an online promotion in the last week of November: 12.5% off, with 22% more units than the same lines would otherwise have sold. Because the generator is known, so is the promotion's effect. I extended the generator so that it can also produce each year without the promotion, using the same random draws. The difference between the two years is the promotion's true effect on net revenue. A test checks that the published ledger is unchanged.</p>
+<p>With this known truth I ask four questions:</p>
+<ol>
+<li>What does the report's discount scenario say about the promotion it contains, and how far is that from the truth?</li>
+<li>Which simple estimators recover the promotion's lift and its net effect from the ledger, and under which conditions do they fail?</li>
+<li>How often does each give the right answer to the manager's question, whether the promotion paid, and how far from break-even must a promotion be before the answer is reliable?</li>
+<li>What should the report show instead?</li>
+</ol>
+<p>I re-ran the report's generator for 75,200 simulated years, each paired with the same year without the promotion. The years cover a range of true lifts and four conditions: the report's generator, a busy season, channel switching and a post-promotion dip. The study scores the report's rule and four estimators that a retailer could run on a spreadsheet of daily sales. The code, data and results are open, and every number in this paper is computed from them.</p>
+<h2 id="2-related-work">2. Related work</h2>
+<h3 id="21-what-a-promotion-does-to-sales">2.1 What a promotion does to sales</h3>
+<p>A temporary price cut raises sales in the week it runs, often by a large amount (Blattberg, Briesch and Fox 1995). Where the extra units come from decides whether the retailer gains. Some are bought by customers who switched from another brand. In a well-known decomposition of the bump, brand switching accounted for about a third of the unit gain, not the three quarters that elasticity studies had suggested (van Heerde, Gupta and Wittink 2003). Others are bought earlier than they would have been. Customers stockpile, and sales dip before and after the promotion (van Heerde, Leeflang and Wittink 2000; Macé and Neslin 2004). Some are consumed faster, which makes them partly incremental (Ailawadi and Neslin 1998). Customers also move between stores (Kumar and Leone 1988). The effects of a price promotion usually fade within weeks and rarely persist (Pauwels, Hanssens and Siddarth 2002). For a retailer, a promotion's net effect depends on all of these. Studies of retailer promotion profitability find that it is often small or negative (Srinivasan et al. 2004; Ailawadi et al. 2006).</p>
+<h3 id="22-channels">2.2 Channels</h3>
+<p>Retailers that sell both online and in stores face a further source of extra units: customers who move from one channel to the other (Neslin and Shankar 2009; Verhoef, Kannan and Inman 2015). Opening or promoting one channel changes sales in the other (Avery et al. 2012). Price promotions in particular have cross-channel effects, so a promotion run online can draw sales from the stores of the same retailer (Breugelmans and Campo 2016). For measurement, this matters twice. The promotion's net effect must count the lost store sales, and the store sales cannot then serve as an untouched comparison for the online ones.</p>
+<h3 id="23-measuring-a-promotion-from-observational-data">2.3 Measuring a promotion from observational data</h3>
+<p>Without an experiment, a promotion's effect is estimated by comparing the promoted sales with a stand-in for what would have happened without it (Varian 2016). The simplest stand-in is the period before the promotion. Comparing with another series that did not get the promotion, such as another channel or region, removes shocks that hit both. This is the logic of difference in differences, which assumes that the two series would have moved in parallel without the treatment (Angrist and Pischke 2009; Roth et al. 2023). The assumption fails if the treatment changes the comparison series. That happens when customers move from the comparison series to the treated one, which violates the requirement that one unit's treatment leaves the others unaffected (Imbens and Rubin 2015). Abadie (2005) relaxes the parallel-trends assumption by conditioning on covariates. Synthetic control methods build the comparison from a weighted mix of untreated units (Abadie, Diamond and Hainmueller 2010). Bayesian structural time series predict the counterfactual from control series and the series' own history (Brodersen et al. 2015).</p>
+<p>Inference is a separate problem. Standard errors that ignore serial correlation can be far too small (Bertrand, Duflo and Mullainathan 2004; Cameron and Miller 2015). With only a few treated units, conventional inference can fail altogether (Conley and Taber 2011). Even large experiments can struggle to measure the returns to marketing, because the effect is small beside the noise in sales (Lewis and Rao 2015). When observational estimates have been compared with experiments on the same campaigns, they have often missed the experimental answer by a wide margin (Gordon et al. 2019). Randomised holdouts are the standard remedy where they are possible (Kohavi, Tang and Xu 2020).</p>
+<h3 id="24-simulation-studies">2.4 Simulation studies</h3>
+<p>A simulation study evaluates methods on data whose generating process is known, so that estimates can be compared with the truth (Morris, White and Crowther 2019). Here the generator is the report's own. The study therefore asks how the methods behave on data built the way the report assumes, and then under three plausible departures from it.</p>
+<h2 id="3-the-report-and-its-data">3. The report and its data</h2>
+<h3 id="31-what-the-report-does">3.1 What the report does</h3>
+<p>The report runs in the browser from a single CSV file, <code>data/sales_report.csv</code>. Each row is one day, region, channel and product, with units, list price and the discount as a fraction of gross sales. A Python pipeline validates every row, prices it in integer cents (gross sales are units times list price, and the discount is rounded half up to the cent) and checks four SQL rollups against the Python totals before publishing. The page filters the 8,760 lines by quarter, region, product and channel. It shows net revenue, gross sales, discounts and units, a monthly chart, the revenue mix and a monthly reconciliation table.</p>
+<p>The discount scenario caps the discount on each line at a share of its gross sales and reports the revised net revenue. Its default ceiling is 5%, which is also the routine discount in the data. At this setting the scenario changes exactly 84 lines, which are the promotion's lines, and reports that net revenue would have been 549.50 CU higher. The calculation holds units fixed. The page said so: it capped each discount "while keeping quantities and list prices fixed". The repository's documentation also warned that holding quantity fixed "cannot tell us whether changing a promotion would cause more sales". Nothing on the page, however, showed how large that caveat might be.</p>
+<h3 id="32-how-the-ledger-is-generated">3.2 How the ledger is generated</h3>
+<p>The generator draws each line's units from a level set by product, region, channel, month, weekday and season, times uniform noise (Table 1). Routine discounts of 5% fall on a random 25% of lines. The late-November promotion gives every online line from Monday 24 to Sunday 30 November 2025 a 12.5% discount and multiplies its units by the promotion lift. That is 84 lines: four regions, three products and seven days. The amounts are generic currency units with no costs, taxes or returns, so "net revenue" is revenue after discounts, not profit.</p>
+<p><strong>Table 1.</strong> The report's data generator. A line's expected units are the product's base units times the region's size, its online or retail share, the month and weekend factors and, for December mugs, the gift factor. The result is then multiplied by noise and rounded.</p>
+<p class="scroll-hint" aria-hidden="true">Scroll the table sideways →</p><div class="table-scroll" tabindex="0" role="region" aria-label="Table 1, scrolls sideways"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Products (list price; base units a day)</td>
+<td>Coffee Beans 6.50 (18); Tea Bags 4.00 (25); Mugs 8.00 (8)</td>
+</tr>
+<tr>
+<td>Regions (size; online share)</td>
+<td>Nairobi ×1.80 (62%); Mombasa ×1.15 (49%); Kisumu ×0.96 (45%); Eldoret ×0.75 (36%)</td>
+</tr>
+<tr>
+<td>Month factors, January to December</td>
+<td>0.92, 0.90, 0.98, 1.06, 1.01, 1.02, 1.13, 1.09, 1.05, 1.10, 1.22, 1.43</td>
+</tr>
+<tr>
+<td>Weekend factor</td>
+<td>online ×1.07, retail ×1.35</td>
+</tr>
+<tr>
+<td>December mugs</td>
+<td>×1.6</td>
+</tr>
+<tr>
+<td>Noise</td>
+<td>uniform multiplier from 0.68 to 1.32, units rounded, at least 1</td>
+</tr>
+<tr>
+<td>Routine discount</td>
+<td>5% on a random 25% of lines</td>
+</tr>
+<tr>
+<td>Promotion</td>
+<td>online, 24 to 30 November 2025: 12.5% off and ×1.22 units</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="33-the-year-without-the-promotion">3.3 The year without the promotion</h3>
+<p>To know the promotion's effect, the study needs the same year without it. I changed the generator so that it can produce that year from the same seed. Every line outside the promotion is drawn exactly as before. The promotion's lines get the routine discount process and no extra units. Their routine discounts come from a second random stream, so the main stream stays aligned. Tests confirm that the published ledger did not change by a single byte, that the year without the promotion differs from it in exactly those 84 lines, and that their units differ by the promotion's lift.</p>
+<p>On the published ledger, the 84 promotion lines had gross sales of 7,327.50 CU and discounts of 915.96 CU, leaving net revenue of 6,411.54 CU. Without the promotion, the same lines would have sold 6,008.50 CU at list prices and earned 5,948.99 CU after routine discounts. The promotion therefore added <strong>462.55 CU</strong> of net revenue, 7.8% more than those lines would otherwise have earned.</p>
+<p>The break-even lift follows from the prices. A 12.5% discount must sell 14.3% more units to earn the revenue of the same lines at list price. Against routine discounting, which takes 5% off a random 25% of lines (1.25% of gross sales on average), it must sell 12.9% more. Because units are whole numbers, the simulated break-even falls slightly lower, at a nominal lift of 12.7%. A 22% lift is well above the break-even, so the promotion paid.</p>
+<h2 id="4-study-design">4. Study design</h2>
+<h3 id="41-simulated-years">4.1 Simulated years</h3>
+<p>Each simulated year is a pair: the year with the promotion and the same draws without it. A vectorised version of the generator produces the pairs quickly. A test confirms that, given the generator's own random draws, it reproduces the published ledger's daily totals, the true lift and the true effect exactly. The true lift took the values 22% (the report's), 0%, 10% and 35%, with 1,000 years for each condition, design and lift. A finer grid from 0% to 40% in steps of 2 points, with 300 years each, traces the decision curves. In all, the main study has 75,200 paired years. A sensitivity study adds 23,000 more (500 per setting). Seeds are fixed, and the full study runs in a few minutes on a laptop.</p>
+<h3 id="42-conditions">4.2 Conditions</h3>
+<p>The report's generator is the first condition. It is a favourable one: demand varies only through fixed seasonal factors and independent noise, and the promotion affects nothing but its own lines. Three further conditions each add one departure that the literature in Section 2 suggests is common.</p>
+<ul>
+<li><strong>Busy season.</strong> Retailers often schedule promotions in weeks that are busy for other reasons. In 2025, for example, the Friday after the fourth Thursday of November, a heavy shopping day in many markets, fell on 28 November, inside the promotion week. In this condition all lines share a daily demand shock that follows an AR(1) process on the log scale (innovation standard deviation 0.08, autocorrelation 0.6). In addition, every line, online and retail, sells 25% more in the promotion week.</li>
+<li><strong>Channel switching.</strong> In the regions where the promotion runs, retail lines lose 10% of their units in the promotion week, to customers who buy online instead.</li>
+<li><strong>Pull-forward dip.</strong> In the two weeks after the promotion, the promoted online lines sell 15% fewer units, because customers stocked up.</li>
+</ul>
+<p>In every condition the counterfactual year has the busy-season shocks and surge but not the switching or the dip, which are effects of the promotion. The true effect therefore counts the lost retail sales and the later dip.</p>
+<h3 id="43-methods">4.3 Methods</h3>
+<p><strong>The report's rule.</strong> The promotion's units are held fixed, and net revenue is compared with what the same units would have earned at the routine discounts. This is the report's scenario applied to the question of whether the promotion paid. On the ledger it gives −843.22 CU: the promotion's discounts (915.96 CU) minus the routine discounts the same units would otherwise have had (72.74 CU). Its error equals the net revenue that the promotion's extra units would have earned at the routine discounts, so it is right only when there are no extra units.</p>
+<p>The four estimators use only the daily totals that the report shows. Each fits a log-linear regression by ordinary least squares with a weekend term and a promotion-week term β. The estimated lift is exp(β) − 1, and the 95% interval uses t quantiles. The same regression on net revenue gives the change in net revenue: the observed promoted net revenue minus the counterfactual implied by the fit, Σ net × (1 − exp(−β)) over the promotion days.</p>
+<ul>
+<li><strong>Before and after</strong> regresses log daily online sales on the promotion week and the four weeks before it (35 days, 27 October to 30 November).</li>
+<li><strong>Online vs retail, five weeks</strong> uses the same 35 days but regresses the log of the online-to-retail ratio. It is a difference in differences, with retail as the comparison series.</li>
+<li><strong>Online vs retail, full year</strong> regresses the same ratio over all 365 days and adds a term for the two weeks after the promotion. The after term's change in net revenue is added to the promotion week's.</li>
+<li><strong>Regional holdout</strong> is a different design. The promotion runs online in Nairobi and Kisumu only, and the comparison is between the total sales (both channels) of those two regions and those of Mombasa and Eldoret, over the four weeks before, the promotion week and the two weeks after (49 days), with an after term. Because it compares totals, it counts lost retail sales automatically. Its lift refers to the promoted regions' total sales, so only its change in net revenue is compared with the others.</li>
+</ul>
+<p>The first three estimators use the published design, where the promotion ran online in all four regions. The holdout needs a different design, and its truth is computed for that design.</p>
+<h3 id="44-truth-and-measures">4.4 Truth and measures</h3>
+<p>The true lift is the promoted lines' gross sales with the promotion divided by their gross sales without it, minus one. This is the lift in units, weighted by list price. The true effect is the difference in total net revenue between the two years of a pair. For each method I report:</p>
+<ul>
+<li>the mean estimate and its bias and root mean squared error (RMSE), for the lift and for the change in net revenue;</li>
+<li>the coverage of the 95% interval for the lift;</li>
+<li>the share of years in which the interval excludes the break-even lift of 12.9%, so that the data settle the decision at the 95% level;</li>
+<li>the share of years in which the method gives the right answer to "did the promotion pay?", meaning that the sign of its estimated change in net revenue matches the sign of the true change.</li>
+</ul>
+<h3 id="45-software">4.5 Software</h3>
+<p>The study uses Python with NumPy (Harris et al. 2020), SciPy (Virtanen et al. 2020), pandas (McKinney 2010) and Matplotlib (Hunter 2007). <code>experiments/study.py</code> simulates the years, <code>summarize.py</code> computes the measures, <code>make_figures.py</code> draws the figures, and <code>build_paper.py</code> and <code>build_site.py</code> fill every number into this paper, the brief, the README and the report's website.</p>
+<h2 id="5-results">5. Results</h2>
+<h3 id="51-the-published-ledger">5.1 The published ledger</h3>
+<p>On the ledger the report publishes, the report's rule and the truth disagree on the sign (Table 2, Figure 1). Holding units fixed, the promotion lowered net revenue by 843.22 CU. In fact it raised it by 462.55 CU. The difference, 1,305.77 CU, is the net revenue of the units the promotion added, at routine discounts.</p>
+<p><strong>Table 2.</strong> The promotion on the published ledger: the truth from the generator, the report's rule and the three estimators that the published design allows. Changes in net revenue are in CU. "Paid?" is the sign of the change.</p>
+<p class="scroll-hint" aria-hidden="true">Scroll the table sideways →</p><div class="table-scroll" tabindex="0" role="region" aria-label="Table 2, scrolls sideways"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">Lift (%)</th>
+<th style="text-align: right;">95% interval</th>
+<th style="text-align: right;">Change in net revenue (CU)</th>
+<th>Paid?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Truth (the generator with and without the promotion)</td>
+<td style="text-align: right;">22.0</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">+462.55</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>The report's rule (units held fixed)</td>
+<td style="text-align: right;">not estimated</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">−843.22</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Before and after (online only)</td>
+<td style="text-align: right;">24.3</td>
+<td style="text-align: right;">18.2 to 30.6</td>
+<td style="text-align: right;">+583.81</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Online vs retail, five weeks</td>
+<td style="text-align: right;">23.1</td>
+<td style="text-align: right;">15.2 to 31.7</td>
+<td style="text-align: right;">+542.94</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Online vs retail, full year with an after term</td>
+<td style="text-align: right;">24.0</td>
+<td style="text-align: right;">16.6 to 31.8</td>
+<td style="text-align: right;">+423.25</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>All three estimators found that the promotion paid, and all three intervals for the lift excluded the break-even of 12.9%. Their estimates of the change in net revenue ranged from 423.25 to 583.81 CU, around the true 462.55. The full-year comparison found no dip after the promotion (an after-term estimate of −1.1%), which is correct for this generator.</p>
+<figure class="paper-figure"><img src="figures/fig1_ledger.png" alt="Two panels. Left: daily online net revenue from late October to mid-December, with the promotion week shaded and a dashed line showing the same days without the promotion, 45 to 74 CU lower each day. Right: the change in net revenue against the true lift; the true effect rises through zero near 12.9% while the report's rule falls steadily below zero; the ledger's values, +462.55 and −843.22, are marked at 22%" loading="lazy"><figcaption>Figure 1. (a) The published ledger's online net revenue around the promotion, and the same days without it. (b) The promotion's change in net revenue in the report's generator, as a function of the true lift (mean of simulated years), against the report's constant-volume rule. The dots mark the published ledger.</figcaption></figure>
+<p>Figure 1b shows the general pattern. The report's rule is right only when the lift is zero, and then only because there are no extra units to miss. As the lift grows, the rule's answer becomes more negative, because a larger lift means more discounted units. The truth rises through zero at the break-even. The rule cannot say that any discount paid. In none of the 75,200 simulated years did it do so.</p>
+<h3 id="52-estimating-the-lift">5.2 Estimating the lift</h3>
+<p>Table 3 and Figure 2 show the estimates of a 22% lift under the four conditions.</p>
+<p><strong>Table 3.</strong> Estimates of a 22% lift, 1,000 simulated years per row. Bias and RMSE are in percentage points of lift. The last column is the share of years whose 95% interval excludes the break-even lift of 12.9%.</p>
+<p class="scroll-hint" aria-hidden="true">Scroll the table sideways →</p><div class="table-scroll" tabindex="0" role="region" aria-label="Table 3, scrolls sideways"><table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Method</th>
+<th style="text-align: right;">Mean estimate (%)</th>
+<th style="text-align: right;">Bias (points)</th>
+<th style="text-align: right;">RMSE (points)</th>
+<th style="text-align: right;">95% interval covers the truth (%)</th>
+<th style="text-align: right;">Interval excludes break-even (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Report's generator</td>
+<td>Before and after (online only)</td>
+<td style="text-align: right;">24.5</td>
+<td style="text-align: right;">+2.4</td>
+<td style="text-align: right;">4.0</td>
+<td style="text-align: right;">94.3</td>
+<td style="text-align: right;">90</td>
+</tr>
+<tr>
+<td></td>
+<td>Online vs retail, five weeks</td>
+<td style="text-align: right;">22.3</td>
+<td style="text-align: right;">+0.3</td>
+<td style="text-align: right;">4.3</td>
+<td style="text-align: right;">94.9</td>
+<td style="text-align: right;">58</td>
+</tr>
+<tr>
+<td></td>
+<td>Online vs retail, full year with an after term</td>
+<td style="text-align: right;">22.2</td>
+<td style="text-align: right;">+0.1</td>
+<td style="text-align: right;">4.0</td>
+<td style="text-align: right;">94.4</td>
+<td style="text-align: right;">68</td>
+</tr>
+<tr>
+<td>Busy season</td>
+<td>Before and after (online only)</td>
+<td style="text-align: right;">55.4</td>
+<td style="text-align: right;">+33.3</td>
+<td style="text-align: right;">35.6</td>
+<td style="text-align: right;">4.7</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td></td>
+<td>Online vs retail, five weeks</td>
+<td style="text-align: right;">22.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">4.3</td>
+<td style="text-align: right;">95.1</td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr>
+<td></td>
+<td>Online vs retail, full year with an after term</td>
+<td style="text-align: right;">22.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">4.0</td>
+<td style="text-align: right;">93.9</td>
+<td style="text-align: right;">66</td>
+</tr>
+<tr>
+<td>Channel switching</td>
+<td>Before and after (online only)</td>
+<td style="text-align: right;">24.5</td>
+<td style="text-align: right;">+2.4</td>
+<td style="text-align: right;">4.0</td>
+<td style="text-align: right;">94.5</td>
+<td style="text-align: right;">91</td>
+</tr>
+<tr>
+<td></td>
+<td>Online vs retail, five weeks</td>
+<td style="text-align: right;">35.7</td>
+<td style="text-align: right;">+13.6</td>
+<td style="text-align: right;">14.5</td>
+<td style="text-align: right;">17.9</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td></td>
+<td>Online vs retail, full year with an after term</td>
+<td style="text-align: right;">35.7</td>
+<td style="text-align: right;">+13.6</td>
+<td style="text-align: right;">14.3</td>
+<td style="text-align: right;">9.8</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td>Pull-forward dip</td>
+<td>Before and after (online only)</td>
+<td style="text-align: right;">24.2</td>
+<td style="text-align: right;">+2.1</td>
+<td style="text-align: right;">3.8</td>
+<td style="text-align: right;">96.4</td>
+<td style="text-align: right;">89</td>
+</tr>
+<tr>
+<td></td>
+<td>Online vs retail, five weeks</td>
+<td style="text-align: right;">22.0</td>
+<td style="text-align: right;">−0.1</td>
+<td style="text-align: right;">4.4</td>
+<td style="text-align: right;">94.4</td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr>
+<td></td>
+<td>Online vs retail, full year with an after term</td>
+<td style="text-align: right;">21.9</td>
+<td style="text-align: right;">−0.2</td>
+<td style="text-align: right;">4.1</td>
+<td style="text-align: right;">94.8</td>
+<td style="text-align: right;">66</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the report's generator, both channel comparisons were unbiased, and their 95% intervals covered the true lift in 94.9% and 94.4% of years. Before and after overstated the lift by 2.4 points. The four weeks before the promotion include five days of October, when sales are seasonally lower than in November, and the regression has no term for this. Its estimates varied less from year to year, so its RMSE (4.0 points) was no worse than the channel comparisons'.</p>
+<p>The busy season broke before and after. A 25% surge across all lines in the promotion week raised its mean estimate to 55.4%, and its interval covered the truth in only 4.7% of years. The channel comparisons were untouched. The shocks and the surge hit online and retail alike and cancel in the ratio. Channel switching broke the channel comparisons instead. When retail lost 10% of its units in the promotion week, the online-to-retail ratio rose for two reasons, and the estimated lift rose to 35.7%. Their intervals covered the truth in 17.9% and 9.8% of years. Before and after, which ignores retail, estimated the online lift as well as in the base condition. The pull-forward dip did not affect any lift estimate, since it comes after the promotion week.</p>
+<p>Even an unbiased estimate rarely settled the decision. With the true lift at 22%, 9 points above the break-even, the five-week channel comparison's interval excluded the break-even in only 58% of years, and the full-year comparison's in 68%. One promotion week is little data. The intervals were about 17.7 points wide.</p>
+<figure class="paper-figure"><img src="figures/fig2_lift.png" alt="Dot-and-range chart of lift estimates for four conditions and three methods. Most ranges sit around the true lift of 22%. Before and after under the busy season is far to the right, around 55.4%. The two channel comparisons under channel switching sit around 35.7%" loading="lazy"><figcaption>Figure 2. Estimates of a 22% lift by condition and method: the mean and the 5th to 95th percentiles of 1,000 simulated years. The solid line is the true lift and the dashed line the break-even.</figcaption></figure>
+<h3 id="53-did-it-pay">5.3 Did it pay?</h3>
+<p>A manager needs the sign of the change in net revenue more than the size of the lift. Table 4 gives the share of years in which each method got the sign right, at four true lifts. Figure 3 shows the full range of lifts.</p>
+<p><strong>Table 4.</strong> Share of simulated years (%) in which each method's change in net revenue has the same sign as the true change, by condition and true lift. The true effects are means over the simulated years, for the published design (all regions) and for the holdout design (two regions). Each method is judged against the truth for its own design.</p>
+<p class="scroll-hint" aria-hidden="true">Scroll the table sideways →</p><div class="table-scroll" tabindex="0" role="region" aria-label="Table 4, scrolls sideways"><table>
+<thead>
+<tr>
+<th>Condition</th>
+<th style="text-align: right;">True lift (%)</th>
+<th style="text-align: right;">True effect, all regions (CU)</th>
+<th style="text-align: right;">True effect, holdout (CU)</th>
+<th style="text-align: right;">Report's rule</th>
+<th style="text-align: right;">Before and after</th>
+<th style="text-align: right;">Five weeks</th>
+<th style="text-align: right;">Full year</th>
+<th style="text-align: right;">Holdout</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Report's generator</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">−655</td>
+<td style="text-align: right;">−425</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">77</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">−141</td>
+<td style="text-align: right;">−93</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">78</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">57</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">+471</td>
+<td style="text-align: right;">+306</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">87</td>
+<td style="text-align: right;">71</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">+1,134</td>
+<td style="text-align: right;">+735</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">88</td>
+</tr>
+<tr>
+<td>Busy season</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">−822</td>
+<td style="text-align: right;">−533</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">98</td>
+<td style="text-align: right;">78</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">−184</td>
+<td style="text-align: right;">−119</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">78</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">59</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">+586</td>
+<td style="text-align: right;">+380</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">98</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">75</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">+1,420</td>
+<td style="text-align: right;">+923</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">92</td>
+</tr>
+<tr>
+<td>Channel switching</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">−1,252</td>
+<td style="text-align: right;">−745</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">90</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">−736</td>
+<td style="text-align: right;">−411</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">77</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">−124</td>
+<td style="text-align: right;">−12</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">+539</td>
+<td style="text-align: right;">+416</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">75</td>
+</tr>
+<tr>
+<td>Pull-forward dip</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">−2,962</td>
+<td style="text-align: right;">−1,922</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">−2,447</td>
+<td style="text-align: right;">−1,591</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">−1,838</td>
+<td style="text-align: right;">−1,193</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">98</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">−1,170</td>
+<td style="text-align: right;">−762</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">91</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The report's rule</strong> was right whenever the promotion lost money and wrong whenever it paid, in every condition. It was right 99.9% of the time under channel switching and 100.0% under the dip only because those promotions really did lose money.</p>
+<p><strong>In the report's generator</strong> the estimators did well away from the break-even. At a true lift of 22%, before and after was right in 100.0% of years and the five-week channel comparison in 99.0%. Close to the break-even, every method approached a coin toss (Figure 3). At a 10% lift, which loses 141 CU on average, the five-week comparison was right in 78.3% of years and before and after in 58.3%. Across the lifts at least 5 points from the break-even, the five-week comparison was right in at least 88% of years.</p>
+<p><strong>Errors in the lift became wrong decisions.</strong> In the busy season, before and after said that a promotion with no lift at all had paid in 92.8% of years. With channel switching, the true break-even rises to a lift of 24.5%, because the extra online units partly come from the stores. A 22% lift then loses 124 CU, but both channel comparisons said it paid in almost every year, as did before and after. With the pull-forward dip, the promotion lost money at every lift studied, 1,838 CU at a 22% lift. Before and after and the five-week comparison stop at the promotion week, so the larger the lift, the more often they said it paid; from a lift of 20%, they said so in nearly every year. The full-year comparison's after term caught the dip and was right in 100.0% of years.</p>
+<p><strong>Precision has a price.</strong> The full-year comparison and the holdout look beyond the promotion week, and that costs precision when there is nothing to find. In the report's generator, the full-year comparison's error in the change in net revenue (RMSE 418 CU) was about twice the five-week comparison's (204 CU), because it also estimates an after effect. The holdout's error was nearly three times as large (582 CU). It promotes in only two regions and compares their total sales, which are noisier than the online sales alone. As a result it was right about a 22% lift in only 71.1% of years, and in at least 58% of years at lifts at least 5 points from the break-even. In exchange, it was the only method that stayed close to the truth under all four conditions.</p>
+<figure class="paper-figure"><img src="figures/fig3_decisions.png" alt="Four small panels, one per condition, showing the share of years with the right answer against the true lift from 0 to 40%. The report's rule is a step from 100% to 0% at the break-even. In the report's generator, the estimators dip towards 50% near the break-even and recover on both sides. Under the busy season, before and after is right in at most 7% of years below the break-even. Under channel switching, both channel comparisons are wrong in most years from about 6% to 22% lift. Under the dip, before and after and the five-week comparison fall to 0% above about 15% lift, while the full-year comparison and the holdout stay near 100%" loading="lazy"><figcaption>Figure 3. Share of simulated years in which each method answers "did the promotion pay?" correctly, against the true lift (300 or 1,000 years per point). The dashed vertical line marks the true break-even lift in each condition. Under the pull-forward dip the promotion loses money at every lift shown.</figcaption></figure>
+<h3 id="54-how-strong-must-a-problem-be">5.4 How strong must a problem be?</h3>
+<p>The conditions in Sections 5.2 and 5.3 have one size each. The sensitivity study varies each one separately at the report's lift of 22%: a surge of 0, 5, 10, 15, 20, 25, 30, 40, 50%, channel switching of 0, 5, 10, 15, 20, 25, 30%, and dips of the same sizes. Table 5 and Figure 4 show the results.</p>
+<p><strong>Table 5.</strong> Share of years (%) with the right answer about whether a 22% lift paid, as one condition is strengthened, 500 years per row and design. The true effect is for the published design. The holdout is judged against its own design's truth.</p>
+<p class="scroll-hint" aria-hidden="true">Scroll the table sideways →</p><div class="table-scroll" tabindex="0" role="region" aria-label="Table 5, scrolls sideways"><table>
+<thead>
+<tr>
+<th>Stressor</th>
+<th style="text-align: right;">Strength</th>
+<th style="text-align: right;">True effect (CU)</th>
+<th style="text-align: right;">Report's rule</th>
+<th style="text-align: right;">Before and after</th>
+<th style="text-align: right;">Five weeks</th>
+<th style="text-align: right;">Full year</th>
+<th style="text-align: right;">Holdout</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Surge in the promotion week</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">+469</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">69</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">+512</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">98</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">70</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">+585</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">98</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">70</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">+699</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">93</td>
+<td style="text-align: right;">75</td>
+</tr>
+<tr>
+<td>Retail units lost to online</td>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">+173</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">97</td>
+<td style="text-align: right;">57</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">−125</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">53</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">−720</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">67</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">−1,313</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">86</td>
+</tr>
+<tr>
+<td>Online dip in the two weeks after</td>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">−295</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">64</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">−1,063</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">88</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">15%</td>
+<td style="text-align: right;">−1,833</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">96</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">−4,133</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+</tr>
+</tbody>
+</table></div>
+<p>The before-and-after error grew steadily with the surge, from 14.8 points of lift at a 10% surge to 64.8 points at 50%. Because the promotion paid at every surge, its decisions stayed right, but it overstated the gain by up to 32.1% of the promotion week's net revenue. Channel switching of about 8% was enough to turn the promotion's true effect negative. From 10% switching on, both channel comparisons said it paid in virtually every year. A dip of about 3% for two weeks erased the promotion's gain. From 10% on, before and after and the five-week comparison were wrong in nearly every year. The full-year comparison stayed unbiased under the surge and the dip but not under switching. The holdout's mean error stayed within 2% of the promotion week's net revenue under every setting.</p>
+<figure class="paper-figure"><img src="figures/fig4_sensitivity.png" alt="Three panels showing each method's mean error, as a share of the promotion week's net revenue, against the strength of a surge, of channel switching and of a dip. The holdout stays at zero in all three. The channel comparisons stay at zero under the surge and the dip but climb steeply with switching. Before and after climbs in all three. The report's rule starts at about −20.4% and moves with switching and the dip because the truth falls. Shading marks where the promotion truly loses money" loading="lazy"><figcaption>Figure 4. Mean error of each method's change in net revenue, as a share of the promotion week's net revenue, as one condition is strengthened at a true lift of 22%. Shading marks the settings in which the promotion truly loses money. The two channel comparisons overlap under switching.</figcaption></figure>
+<h2 id="6-discussion">6. Discussion</h2>
+<h3 id="61-what-changed-in-the-report">6.1 What changed in the report</h3>
+<p>The study led to three changes in the report. First, the discount scenario now has a second control, "units lost on capped lines". It sets the share of units the capped lines would lose because their discount is smaller, and the revised net revenue reflects it. At zero the scenario is the old constant-volume one, and the page says so in the result. Second, the page shows the break-even loss: the share of units the capped lines can lose before the ceiling lowers net revenue. At the default ceiling of 5% this is 7.9%. For comparison, removing the promotion altogether would lose 18.0% of those lines' units in the generator. A 5% discount would presumably keep some of the promotion's extra units, and the generator does not say how many, which is why the page asks rather than assumes. Third, the page links to a short summary of this study. The ledger, the pipeline and the reconciliation are unchanged.</p>
+<h3 id="62-advice-for-small-retailers">6.2 Advice for small retailers</h3>
+<p>Five practical points follow, with the caveat that they come from one synthetic generator.</p>
+<ol>
+<li><strong>Do not read a constant-volume discount scenario as an answer to whether the discount paid.</strong> It can only say that discounts cost money. Ask instead how many units a smaller discount would lose, and compare that with the break-even loss.</li>
+<li><strong>Work out the break-even lift before the promotion.</strong> At list prices, a discount of d must sell 1/(1 − d) − 1 more units to keep revenue: 14.3% for 12.5% off. With costs, the bar is higher.</li>
+<li><strong>Compare with a series that the promotion does not touch, and check that it really does not.</strong> Another channel removes seasonal and busy-week shocks that fool before-and-after comparisons, but only if customers do not move between the channels. If store sales fell during an online promotion, the comparison overstates the gain.</li>
+<li><strong>Look at the weeks after the promotion.</strong> A dip after the promotion can erase the gain. Methods that stop at the promotion week cannot see it.</li>
+<li><strong>Hold out regions or stores when possible, and plan for enough data.</strong> A holdout was the only design that was robust to every condition here, but one week in two regions was not enough to give a reliable answer for a promotion 9 points above break-even. More regions, longer promotions or several promotions pooled together would be needed (Lewis and Rao 2015; Kohavi, Tang and Xu 2020).</li>
+</ol>
+<h2 id="7-limitations">7. Limitations</h2>
+<p>The data are synthetic, from one simple generator. Effects are multiplicative and identical across regions and products, and noise is independent across lines. Real sales have richer patterns, and the methods' errors there are likely to be larger. The conditions and their sizes are my choices. They are meant to be plausible, not estimates, and the sensitivity study shows how the conclusions change with their size. The data have no costs, so the study measures net revenue, not profit. A promotion that adds revenue can still lose margin.</p>
+<p>The estimators are deliberately simple: ordinary least squares on daily totals, with standard errors that ignore serial correlation. Their intervals happened to have close to nominal coverage here, because the generator's noise is independent from day to day, apart from the busy-season shocks, which cancel in the ratios. On real data, serial correlation (Newey and West 1987; Bertrand, Duflo and Mullainathan 2004) and the small number of treated regions (Conley and Taber 2011) would call for more careful inference. Richer methods, such as synthetic controls or structural time-series models (Abadie, Diamond and Hainmueller 2010; Brodersen et al. 2015), may do better than these. The holdout assumes that the promotion does not spill across regions, for example through online orders delivered elsewhere.</p>
+<p>Finally, the report's default scenario caps the promotion at the routine 5% rather than removing it. The generator does not specify how many units a 5% discount would sell, so the study compares the promotion only with its absence.</p>
+<h2 id="8-conclusion">8. Conclusion</h2>
+<p>A sales report's discount scenario that holds units fixed answers an accounting question. Read as an answer to whether a discount paid, it is wrong in a predictable direction. On the report's own ledger, it turned a gain of 462.55 CU into a loss of 843.22 CU. Estimators that compare the promoted sales with a stand-in for the counterfactual can do much better, but each fails under a condition that is common in retail. Before and after is fooled by a busy week, a channel comparison by customers who switch channels, and any method that stops at the promotion week by a later dip. A holdout design avoided all three, at the cost of precision. The report now asks how many units a smaller discount would lose and shows the break-even, so its scenario no longer answers a question it cannot answer.</p>
+<h2 id="data-and-code-availability">Data and code availability</h2>
+<p>The report, the data generator, the study code, the saved results and the scripts that produce every number, table and figure in this paper are at <a href="https://github.com/AderoVick/victor-analytics-portfolio">https://github.com/AderoVick/victor-analytics-portfolio</a>. The code is under the MIT licence; the paper, figures, synthetic data and saved results are under CC BY 4.0. <code>python experiments/study.py</code> reruns the simulations from their seeds, and <code>python experiments/summarize.py</code>, <code>make_figures.py</code>, <code>build_paper.py</code> and <code>build_site.py</code> rebuild the tables, figures, paper and website. The report runs at <a href="https://aderovick.github.io/victor-analytics-portfolio/">https://aderovick.github.io/victor-analytics-portfolio/</a>. All data are synthetic; no real sales, customers or personal data were used.</p>
+<p><strong>Use of AI tools.</strong> An AI assistant helped write the code, draw the figures and draft the text. The study design, the interpretation and the final text are the author's responsibility. Every number in the paper is computed by the scripts in the repository from the saved results, and every reference was checked against its publisher's record.</p>
+<p><strong>Funding and competing interests.</strong> None.</p>
+<h2 id="references">References</h2>
+<p>Abadie, A. (2005). Semiparametric difference-in-differences estimators. <em>The Review of Economic Studies</em>, 72(1), 1–19. <a href="https://doi.org/10.1111/0034-6527.00321">https://doi.org/10.1111/0034-6527.00321</a></p>
+<p>Abadie, A., Diamond, A., &amp; Hainmueller, J. (2010). Synthetic control methods for comparative case studies: Estimating the effect of California's tobacco control program. <em>Journal of the American Statistical Association</em>, 105(490), 493–505. <a href="https://doi.org/10.1198/jasa.2009.ap08746">https://doi.org/10.1198/jasa.2009.ap08746</a></p>
+<p>Ailawadi, K. L., Harlam, B. A., César, J., &amp; Trounce, D. (2006). Promotion profitability for a retailer: The role of promotion, brand, category, and store characteristics. <em>Journal of Marketing Research</em>, 43(4), 518–535. <a href="https://doi.org/10.1509/jmkr.43.4.518">https://doi.org/10.1509/jmkr.43.4.518</a></p>
+<p>Ailawadi, K. L., &amp; Neslin, S. A. (1998). The effect of promotion on consumption: Buying more and consuming it faster. <em>Journal of Marketing Research</em>, 35(3), 390–398. <a href="https://doi.org/10.1177/002224379803500309">https://doi.org/10.1177/002224379803500309</a></p>
+<p>Angrist, J. D., &amp; Pischke, J.-S. (2009). <em>Mostly harmless econometrics: An empiricist's companion</em>. Princeton University Press. <a href="https://doi.org/10.1515/9781400829828">https://doi.org/10.1515/9781400829828</a></p>
+<p>Avery, J., Steenburgh, T. J., Deighton, J., &amp; Caravella, M. (2012). Adding bricks to clicks: Predicting the patterns of cross-channel elasticities over time. <em>Journal of Marketing</em>, 76(3), 96–111. <a href="https://doi.org/10.1509/jm.09.0081">https://doi.org/10.1509/jm.09.0081</a></p>
+<p>Bertrand, M., Duflo, E., &amp; Mullainathan, S. (2004). How much should we trust differences-in-differences estimates? <em>The Quarterly Journal of Economics</em>, 119(1), 249–275. <a href="https://doi.org/10.1162/003355304772839588">https://doi.org/10.1162/003355304772839588</a></p>
+<p>Blattberg, R. C., Briesch, R., &amp; Fox, E. J. (1995). How promotions work. <em>Marketing Science</em>, 14(3, Suppl.), G122–G132. <a href="https://doi.org/10.1287/mksc.14.3.G122">https://doi.org/10.1287/mksc.14.3.G122</a></p>
+<p>Breugelmans, E., &amp; Campo, K. (2016). Cross-channel effects of price promotions: An empirical analysis of the multi-channel grocery retail sector. <em>Journal of Retailing</em>, 92(3), 333–351. <a href="https://doi.org/10.1016/j.jretai.2016.02.003">https://doi.org/10.1016/j.jretai.2016.02.003</a></p>
+<p>Cameron, A. C., &amp; Miller, D. L. (2015). A practitioner's guide to cluster-robust inference. <em>Journal of Human Resources</em>, 50(2), 317–372. <a href="https://doi.org/10.3368/jhr.50.2.317">https://doi.org/10.3368/jhr.50.2.317</a></p>
+<p>Conley, T. G., &amp; Taber, C. R. (2011). Inference with "difference in differences" with a small number of policy changes. <em>The Review of Economics and Statistics</em>, 93(1), 113–125. <a href="https://doi.org/10.1162/REST_a_00049">https://doi.org/10.1162/REST_a_00049</a></p>
+<p>Gordon, B. R., Zettelmeyer, F., Bhargava, N., &amp; Chapsky, D. (2019). A comparison of approaches to advertising measurement: Evidence from big field experiments at Facebook. <em>Marketing Science</em>, 38(2), 193–225. <a href="https://doi.org/10.1287/mksc.2018.1135">https://doi.org/10.1287/mksc.2018.1135</a></p>
+<p>Harris, C. R., Millman, K. J., van der Walt, S. J., Gommers, R., Virtanen, P., Cournapeau, D., et al. (2020). Array programming with NumPy. <em>Nature</em>, 585(7825), 357–362. <a href="https://doi.org/10.1038/s41586-020-2649-2">https://doi.org/10.1038/s41586-020-2649-2</a></p>
+<p>Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. <em>Computing in Science &amp; Engineering</em>, 9(3), 90–95. <a href="https://doi.org/10.1109/MCSE.2007.55">https://doi.org/10.1109/MCSE.2007.55</a></p>
+<p>Imbens, G. W., &amp; Rubin, D. B. (2015). <em>Causal inference for statistics, social, and biomedical sciences: An introduction</em>. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9781139025751">https://doi.org/10.1017/CBO9781139025751</a></p>
+<p>Kohavi, R., Tang, D., &amp; Xu, Y. (2020). <em>Trustworthy online controlled experiments: A practical guide to A/B testing</em>. Cambridge University Press. <a href="https://doi.org/10.1017/9781108653985">https://doi.org/10.1017/9781108653985</a></p>
+<p>Kumar, V., &amp; Leone, R. P. (1988). Measuring the effect of retail store promotions on brand and store substitution. <em>Journal of Marketing Research</em>, 25(2), 178–185. <a href="https://doi.org/10.1177/002224378802500206">https://doi.org/10.1177/002224378802500206</a></p>
+<p>Lewis, R. A., &amp; Rao, J. M. (2015). The unfavorable economics of measuring the returns to advertising. <em>The Quarterly Journal of Economics</em>, 130(4), 1941–1973. <a href="https://doi.org/10.1093/qje/qjv023">https://doi.org/10.1093/qje/qjv023</a></p>
+<p>Macé, S., &amp; Neslin, S. A. (2004). The determinants of pre- and postpromotion dips in sales of frequently purchased goods. <em>Journal of Marketing Research</em>, 41(3), 339–350. <a href="https://doi.org/10.1509/jmkr.41.3.339.35992">https://doi.org/10.1509/jmkr.41.3.339.35992</a></p>
+<p>McKinney, W. (2010). Data structures for statistical computing in Python. In <em>Proceedings of the 9th Python in Science Conference</em> (pp. 56–61). <a href="https://doi.org/10.25080/Majora-92bf1922-00a">https://doi.org/10.25080/Majora-92bf1922-00a</a></p>
+<p>Morris, T. P., White, I. R., &amp; Crowther, M. J. (2019). Using simulation studies to evaluate statistical methods. <em>Statistics in Medicine</em>, 38(11), 2074–2102. <a href="https://doi.org/10.1002/sim.8086">https://doi.org/10.1002/sim.8086</a></p>
+<p>Neslin, S. A., &amp; Shankar, V. (2009). Key issues in multichannel customer management: Current knowledge and future directions. <em>Journal of Interactive Marketing</em>, 23(1), 70–81. <a href="https://doi.org/10.1016/j.intmar.2008.10.005">https://doi.org/10.1016/j.intmar.2008.10.005</a></p>
+<p>Newey, W. K., &amp; West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. <em>Econometrica</em>, 55(3), 703–708. <a href="https://doi.org/10.2307/1913610">https://doi.org/10.2307/1913610</a></p>
+<p>Pauwels, K., Hanssens, D. M., &amp; Siddarth, S. (2002). The long-term effects of price promotions on category incidence, brand choice, and purchase quantity. <em>Journal of Marketing Research</em>, 39(4), 421–439. <a href="https://doi.org/10.1509/jmkr.39.4.421.19114">https://doi.org/10.1509/jmkr.39.4.421.19114</a></p>
+<p>Roth, J., Sant'Anna, P. H. C., Bilinski, A., &amp; Poe, J. (2023). What's trending in difference-in-differences? A synthesis of the recent econometrics literature. <em>Journal of Econometrics</em>, 235(2), 2218–2244. <a href="https://doi.org/10.1016/j.jeconom.2023.03.008">https://doi.org/10.1016/j.jeconom.2023.03.008</a></p>
+<p>Srinivasan, S., Pauwels, K., Hanssens, D. M., &amp; Dekimpe, M. G. (2004). Do promotions benefit manufacturers, retailers, or both? <em>Management Science</em>, 50(5), 617–629. <a href="https://doi.org/10.1287/mnsc.1040.0225">https://doi.org/10.1287/mnsc.1040.0225</a></p>
+<p>van Heerde, H. J., Gupta, S., &amp; Wittink, D. R. (2003). Is 75% of the sales promotion bump due to brand switching? No, only 33% is. <em>Journal of Marketing Research</em>, 40(4), 481–491. <a href="https://doi.org/10.1509/jmkr.40.4.481.19386">https://doi.org/10.1509/jmkr.40.4.481.19386</a></p>
+<p>van Heerde, H. J., Leeflang, P. S. H., &amp; Wittink, D. R. (2000). The estimation of pre- and postpromotion dips with store-level scanner data. <em>Journal of Marketing Research</em>, 37(3), 383–395. <a href="https://doi.org/10.1509/jmkr.37.3.383.18782">https://doi.org/10.1509/jmkr.37.3.383.18782</a></p>
+<p>Varian, H. R. (2016). Causal inference in economics and marketing. <em>Proceedings of the National Academy of Sciences</em>, 113(27), 7310–7315. <a href="https://doi.org/10.1073/pnas.1510479113">https://doi.org/10.1073/pnas.1510479113</a></p>
+<p>Verhoef, P. C., Kannan, P. K., &amp; Inman, J. J. (2015). From multi-channel retailing to omni-channel retailing. <em>Journal of Retailing</em>, 91(2), 174–181. <a href="https://doi.org/10.1016/j.jretai.2015.02.005">https://doi.org/10.1016/j.jretai.2015.02.005</a></p>
+<p>Virtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D., et al. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. <em>Nature Methods</em>, 17(3), 261–272. <a href="https://doi.org/10.1038/s41592-019-0686-2">https://doi.org/10.1038/s41592-019-0686-2</a></p>
+  </article>
+  <div class="publication-links no-print"><a href="https://github.com/AderoVick/victor-analytics-portfolio">GitHub</a><a href="paper.pdf">PDF</a><a href="brief.html">Brief</a><a href="CITATION.bib" download>BibTeX</a></div>
+</main>
+<footer>
+  <div class="wrap">© 2026 <a href="https://aderovick.github.io/portfolio/">Victor Odhiambo Adero</a>. Paper, figures and data CC BY 4.0; code MIT. · <a href="https://github.com/AderoVick/victor-analytics-portfolio">Source on GitHub</a></div>
+</footer>
+</body>
+</html>

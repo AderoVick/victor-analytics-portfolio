@@ -34,3 +34,6 @@ Thumbs.db
 !data/sales_report.csv
 .pytest_cache/
 .coverage
+
+# research study: the Zenodo upload bundle
+deposit/*.zip
