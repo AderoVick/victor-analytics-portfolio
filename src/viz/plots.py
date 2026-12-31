@@ -1,5 +1,6 @@
 import matplotlib.pyplot as plt
 
+
 def quick_bar(x, y, title: str = "Bar Chart", xlabel: str = "", ylabel: str = ""):
     """Render a simple bar chart using Matplotlib (1 chart per figure, no seaborn)."""
     fig = plt.figure()

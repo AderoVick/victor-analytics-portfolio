@@ -31,7 +31,7 @@
     <div class="kicker">Brief for retail managers, analysts and report builders</div>
     <h1>Did the discount pay?</h1>
     <div class="meta">From the working paper <a href="paper.html"><em>Did the discount pay?</em></a> by <a href="https://aderovick.github.io/portfolio/">Victor Odhiambo Adero</a> · 31 December 2026</div>
-    <div class="publication-links no-print"><a href="paper.html">Full paper</a><a href="paper.pdf">PDF</a><a href="CITATION.bib" download>BibTeX</a><a href="https://github.com/AderoVick/victor-analytics-portfolio">GitHub</a></div>
+    <div class="publication-links no-print"><a href="https://doi.org/10.5281/zenodo.25828670">DOI 10.5281/zenodo.25828670</a><a href="paper.html">Full paper</a><a href="paper.pdf">PDF</a><a href="CITATION.bib" download>BibTeX</a><a href="https://github.com/AderoVick/victor-analytics-portfolio">GitHub</a></div>
   </header>
 
   <section class="wrap">
@@ -44,21 +44,21 @@
     <div class="tiles">
       <div class="tile"><strong>+462.55</strong><span>CU of net revenue the promotion really added; at constant volume it looks like a loss of 843.22</span></div>
       <div class="tile"><strong>55.4%</strong><span>before and after's average estimate of a 22% lift when the promotion week was busy anyway</span></div>
-      <div class="tile"><strong>71.1%</strong><span>of years in which a two-region holdout gave the right answer about a 22% lift</span></div>
+      <div class="tile"><strong>71.1%</strong><span>of baseline years with a correct holdout decision at 22% lift</span></div>
     </div>
 
     <h2>What we found</h2>
     <ol class="recs">
       <li><strong>Holding units fixed gets promotions backwards.</strong> The rule can only say that a discount cost money. It was right whenever a promotion lost money and wrong whenever one paid, in all 75,200 years.</li>
-      <li><strong>Before and after is fooled by busy weeks.</strong> A 25% surge in the promotion week pushed its estimate of a 22% lift to 55.4%. In a busy season it said a promotion with no effect had paid in 92.8% of years.</li>
+      <li><strong>Before and after is fooled by busy weeks.</strong> A 25% surge in the promotion week pushed its estimate of a 22% lift to 55.4%. In a busy season it said a promotion with no extra units had paid in 92.8% of years.</li>
       <li><strong>Comparing online with stores works, unless customers switch.</strong> It stayed nearly unbiased under busy weeks that hit both channels alike. When stores lost 10% of their units to the promotion, it overstated the lift by 13.6 points and said the promotion paid in almost every year, when in fact it lost 124 CU.</li>
-      <li><strong>A dip afterwards is invisible if you stop at the promotion week.</strong> With online sales 15% lower for two weeks, the promotion lost money at every lift studied. At the report's 22% lift, only the full-year comparison and the holdout said so.</li>
-      <li><strong>A holdout is robust but needs more data.</strong> It stayed close to the truth in every condition studied, but its error was nearly three times that of the five-week channel comparison. With one week and two regions, it was right about a 22% lift in 71.1% of years.</li>
+      <li><strong>A dip afterwards is invisible if you stop at the promotion week.</strong> With online sales 15% lower for two weeks, the promotion lost money at every lift studied. At the report's 22% lift, the full-year comparison and holdout identified the loss in nearly every year.</li>
+      <li><strong>A holdout is robust but needs more data.</strong> It stayed close to the truth in every condition studied, but in the baseline simulation at 22% lift its revenue RMSE was nearly three times that of the five-week comparison. It got the direction right in 71.1% of those years.</li>
     </ol>
 
     <figure class="paper-figure">
       <img src="figures/fig1_ledger.png" alt="Two panels. Left: daily online net revenue around the promotion, with a dashed line showing the same days without it, 45 to 74 CU lower each day. Right: the promotion's change in net revenue rises through zero near a lift of 12.7%, while the report's rule stays below zero at every lift; at 22% the truth is +462.55 and the rule says −843.22.">
-      <figcaption>Left: the published ledger's online sales, with and without the promotion. Right: what the promotion added at each true lift (black) and what the report's constant-volume rule says (grey, dashed).</figcaption>
+      <figcaption>Left: the published ledger's online sales, with and without the promotion. Right: what the promotion added at each nominal lift (black) and what the report's constant-volume rule says (grey, dashed).</figcaption>
     </figure>
 
     <h2>What to do</h2>
@@ -70,7 +70,7 @@
     </ul>
 
     <h2>Caveats</h2>
-    <p>All data are synthetic, from the report's own generator and three departures chosen to be plausible. Real sales are noisier, and the data have no costs, so the study measures net revenue, not profit. The code reruns every number.</p>
+    <p>All data are synthetic, from the report's own generator and three departures chosen to be plausible. Real sales are noisier, and the data have no costs, so the study measures net revenue, not profit. The study did not test spillovers between regions or shocks confined to the promoted regions.</p>
 
     <div class="cta">
       <p><strong>Evaluating promotions from your own sales data?</strong> <a href="index.html">Try the report</a>, <a href="https://github.com/AderoVick/victor-analytics-portfolio">get the code</a> or <a href="https://aderovick.github.io/#contact">contact Victor</a> to adapt it to your business.</p>

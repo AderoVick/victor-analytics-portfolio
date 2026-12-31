@@ -29,7 +29,7 @@ A known-truth study re-ran the report's own sales generator for 75,200 simulated
 * **The report's constant-volume logic gets the promotion's sign wrong.** At its default setting, the scenario says a 5% cap on the promotion's discount would have added 549.50 in net revenue; compared with routine discounts on the same units, the same logic says the November promotion cost 843.22. In the generator, the promotion added 462.55. A rule that holds units fixed can never find that a discount paid.
 * **Comparing online with retail recovered the lift, until customers switched channels.** Under busy-season shocks, which hit both channels alike in this generator, the channel comparison stayed nearly unbiased while before-and-after overstated the lift by 33.3 points. When retail lost 10% of its units to the promotion, the channel comparison overstated the lift by 13.6 points and said the promotion paid in almost every year. It did not.
 * **Only methods that look past the promotion week caught a pull-forward dip.** With online sales 15% lower for two weeks afterwards, the promotion lost money at every lift studied. At the report's 22% lift, the full-year comparison with an after term and the regional holdout said so in nearly every year; before and after and the five-week comparison, which stop at the promotion week, said it paid.
-* **A holdout is the robust design, but one promotion week in two regions is not enough.** Promoting in two regions only stayed close to the truth under every condition studied, but its error was nearly three times that of the five-week channel comparison. At the report's lift, it was right about whether the promotion paid in 71.1% of years.
+* **A holdout is the robust design, but one promotion week in two regions is not enough.** Promoting in two regions only stayed close to the truth under every condition studied, but its error was nearly three times that of the five-week channel comparison. In the baseline condition at the report's lift, it was right about whether the promotion paid in 71.1% of years.
 
 The report now asks how many units a capped line would lose and shows the loss at which a discount ceiling stops raising net revenue. All data are synthetic.
 <!-- key-results:end -->
@@ -88,7 +88,7 @@ python experiments/build_deposit.py  # deposit/zenodo.json and the paper bundle
 
 ## Cite
 
-Adero, V. O. (2026). *Did the discount pay? A known-truth test of a retail report's discount scenario and of promotion estimates from its own sales ledger*. Working paper, AderoVick working papers. https://aderovick.github.io/victor-analytics-portfolio/paper.html
+Adero, V. O. (2026). *Did the discount pay? A known-truth test of a retail report's discount scenario and of promotion estimates from its own sales ledger*. Working paper, version 2.0.0. Zenodo. [https://doi.org/10.5281/zenodo.25828670](https://doi.org/10.5281/zenodo.25828670)
 
 BibTeX is in [CITATION.bib](CITATION.bib); GitHub's "Cite this repository" button reads [CITATION.cff](CITATION.cff).
 

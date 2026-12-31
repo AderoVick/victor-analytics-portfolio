@@ -222,6 +222,9 @@ def paper_values() -> dict:
 
 def checks(ledger, lm, dm, sm, k) -> None:
     """Stop the build if a sentence in the paper no longer matches the results."""
+    fixed = Decimal(str(ledger["routine_discount"])) - Decimal(str(ledger["promo_discount"]))
+    if fixed != Decimal(str(ledger["report_delta"])):
+        raise SystemExit("fixed-volume revenue change must equal routine discounts less promotional discounts")
     if not ledger["report_delta"] < 0 < ledger["true_delta"]:
         raise SystemExit("the report's rule no longer gets the ledger's sign wrong; revise the abstract and 5.1")
     if not all(ledger[f"{m}_delta"] > 0 and ledger[f"{m}_lo"] > float(k["break_even"]) / 100
@@ -278,7 +281,7 @@ README_RESULTS = """A known-truth study re-ran the report's own sales generator 
 * **The report's constant-volume logic gets the promotion's sign wrong.** At its default setting, the scenario says a {{app_limit}}% cap on the promotion's discount would have added {{app_delta}} in net revenue; compared with routine discounts on the same units, the same logic says the November promotion cost {{ledger_report_delta_abs}}. In the generator, the promotion added {{ledger_true_delta}}. A rule that holds units fixed can never find that a discount paid.
 * **Comparing online with retail recovered the lift, until customers switched channels.** Under busy-season shocks, which hit both channels alike in this generator, the channel comparison stayed nearly unbiased while before-and-after overstated the lift by {{bias_busy_ba_22}} points. When retail lost {{switch_share}}% of its units to the promotion, the channel comparison overstated the lift by {{bias_switch_did_22}} points and said the promotion paid in almost every year. It did not.
 * **Only methods that look past the promotion week caught a pull-forward dip.** With online sales {{dip_share}}% lower for two weeks afterwards, the promotion lost money at every lift studied. At the report's {{promo_lift}}% lift, the full-year comparison with an after term and the regional holdout said so in nearly every year; before and after and the five-week comparison, which stop at the promotion week, said it paid.
-* **A holdout is the robust design, but one promotion week in two regions is not enough.** Promoting in two regions only stayed close to the truth under every condition studied, but its error was nearly three times that of the five-week channel comparison. At the report's lift, it was right about whether the promotion paid in {{correct_base_holdout_22}}% of years.
+* **A holdout is the robust design, but one promotion week in two regions is not enough.** Promoting in two regions only stayed close to the truth under every condition studied, but its error was nearly three times that of the five-week channel comparison. In the baseline condition at the report's lift, it was right about whether the promotion paid in {{correct_base_holdout_22}}% of years.
 
 The report now asks how many units a capped line would lose and shows the loss at which a discount ceiling stops raising net revenue. All data are synthetic."""
 

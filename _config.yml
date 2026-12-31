@@ -9,7 +9,6 @@ exclude:
   - results
   - deposit
   - tests
-  - notebooks
   - src
   - sql
   - Makefile

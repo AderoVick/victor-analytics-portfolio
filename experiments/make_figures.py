@@ -128,7 +128,7 @@ def fig2_lift() -> None:
                     label=LABEL[m] if i == 0 else None)
     ax.axvline(100 * (PROMO_LIFT - 1), color=INK, lw=1.3)
     ax.axvline(100 * BREAK_EVEN, color=REF, lw=1.2, ls=(0, (3, 3)))
-    ax.text(100 * (PROMO_LIFT - 1) + .6, -0.62, "true lift 22%", color=INK, fontsize=8)
+    ax.text(100 * (PROMO_LIFT - 1) + .6, -0.62, f"nominal lift {100 * (PROMO_LIFT - 1):.0f}%", color=INK, fontsize=8)
     ax.text(100 * BREAK_EVEN - .6, -0.62, f"break-even {100 * BREAK_EVEN:.1f}%", color=INK2, fontsize=8,
             ha="right")
     ax.set_xlim(0, None)
