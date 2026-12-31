@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import sys
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 import numpy as np
@@ -28,7 +29,9 @@ MINUS = "\u2212"
 
 
 def fmt(x: float, d: int = 1) -> str:
-    text = f"{x:,.{d}f}"
+    """Round half up (58.5 -> 59), after clearing binary noise such as 58.49999999999999."""
+    q = Decimal(f"{float(x):.9f}").quantize(Decimal(1).scaleb(-d), rounding=ROUND_HALF_UP)
+    text = f"{q:,.{d}f}"
     if float(text.replace(",", "")) == 0:
         text = text.lstrip("-")
     return text.replace("-", MINUS)
@@ -148,6 +151,12 @@ def main() -> None:
         k[f"truepaid_{p}"] = fmt(100 * r.true_paid, 0)
         k[f"estdelta_{p}"] = fmt(r.mean_estimate, 0)
         k[f"drmse_{p}"] = fmt(r.rmse, 0)
+    # error relative to the size of the true effect: the holdout's truth is smaller (two regions)
+    b = dm[(dm.condition == "base") & (dm.lift == round(PROMO_LIFT - 1, 2))].set_index("method")
+    rel = {m: b.rmse[m] / abs(b.true_delta[m]) for m in ("did", "holdout")}
+    k["relrmse_base_did"] = fmt(rel["did"], 2)
+    k["relrmse_base_holdout"] = fmt(rel["holdout"], 2)
+    k["relrmse_ratio"] = fmt(rel["holdout"] / rel["did"], 1)
     # true effects by condition at the report's lift
     for cond in CONDITIONS:
         x = dm[(dm.condition == cond.key) & (dm.lift == round(PROMO_LIFT - 1, 2)) & (dm.method == "did")]

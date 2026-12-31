@@ -42,7 +42,7 @@
     <p>{{years_total}} simulated years, each with and without the promotion, in four conditions: the report's generator, a <strong>busy week</strong> (everything sells more that week), <strong>channel switching</strong> (store customers buy online instead) and a <strong>dip</strong> (online sales fall for two weeks after the promotion). The report's rule was scored against four ways of measuring a promotion from daily sales: <strong>before and after</strong>, <strong>online vs retail</strong> over five weeks, <strong>online vs retail over the full year</strong> with a term for the weeks after, and a <strong>regional holdout</strong> that runs the promotion in two of the four regions.</p>
 
     <div class="tiles">
-      <div class="tile"><strong>+{{ledger_true_delta}}</strong><span>CU of net revenue the promotion really added; the report's rule said it cost {{ledger_report_delta_abs}}</span></div>
+      <div class="tile"><strong>+{{ledger_true_delta}}</strong><span>CU of net revenue the promotion really added; at constant volume it looks like a loss of {{ledger_report_delta_abs}}</span></div>
       <div class="tile"><strong>{{mean_busy_ba_22}}%</strong><span>before and after's average estimate of a {{promo_lift}}% lift when the promotion week was busy anyway</span></div>
       <div class="tile"><strong>{{correct_base_holdout_22}}%</strong><span>of years in which a two-region holdout gave the right answer about a {{promo_lift}}% lift</span></div>
     </div>
@@ -51,13 +51,13 @@
     <ol class="recs">
       <li><strong>Holding units fixed gets promotions backwards.</strong> The rule can only say that a discount cost money. It was right whenever a promotion lost money and wrong whenever one paid, in all {{years_total}} years.</li>
       <li><strong>Before and after is fooled by busy weeks.</strong> A {{busy_surge}}% surge in the promotion week pushed its estimate of a {{promo_lift}}% lift to {{mean_busy_ba_22}}%. In a busy season it said a promotion with no effect had paid in {{correct_busy_ba_0_wrong}}% of years.</li>
-      <li><strong>Comparing online with stores works, unless customers switch.</strong> The comparison was unbiased under busy weeks. When stores lost {{switch_share}}% of their units to the promotion, it overstated the lift by {{bias_switch_did_22}} points and said the promotion paid in almost every year, when in fact it lost {{truedelta_switch_abs}} CU.</li>
-      <li><strong>A dip afterwards is invisible if you stop at the promotion week.</strong> With online sales {{dip_share}}% lower for two weeks, the promotion lost money at every lift studied. Only the full-year comparison and the holdout said so.</li>
-      <li><strong>A holdout is robust but needs more data.</strong> It was unbiased in every condition, but its error was nearly three times that of the channel comparison. With one week and two regions, it was right about a {{promo_lift}}% lift in {{correct_base_holdout_22}}% of years.</li>
+      <li><strong>Comparing online with stores works, unless customers switch.</strong> It stayed nearly unbiased under busy weeks that hit both channels alike. When stores lost {{switch_share}}% of their units to the promotion, it overstated the lift by {{bias_switch_did_22}} points and said the promotion paid in almost every year, when in fact it lost {{truedelta_switch_abs}} CU.</li>
+      <li><strong>A dip afterwards is invisible if you stop at the promotion week.</strong> With online sales {{dip_share}}% lower for two weeks, the promotion lost money at every lift studied. At the report's {{promo_lift}}% lift, only the full-year comparison and the holdout said so.</li>
+      <li><strong>A holdout is robust but needs more data.</strong> It stayed close to the truth in every condition studied, but its error was nearly three times that of the five-week channel comparison. With one week and two regions, it was right about a {{promo_lift}}% lift in {{correct_base_holdout_22}}% of years.</li>
     </ol>
 
     <figure class="paper-figure">
-      <img src="figures/fig1_ledger.png" alt="Two panels. Left: daily online net revenue around the promotion, with a dashed line showing the same days without it, {{gap_min}} to {{gap_max}} CU lower each day. Right: the promotion's change in net revenue rises through zero at the break-even lift of {{break_even}}%, while the report's rule stays below zero at every lift; at {{promo_lift}}% the truth is +{{ledger_true_delta}} and the rule says {{ledger_report_delta}}.">
+      <img src="figures/fig1_ledger.png" alt="Two panels. Left: daily online net revenue around the promotion, with a dashed line showing the same days without it, {{gap_min}} to {{gap_max}} CU lower each day. Right: the promotion's change in net revenue rises through zero near a lift of {{breakeven_base}}%, while the report's rule stays below zero at every lift; at {{promo_lift}}% the truth is +{{ledger_true_delta}} and the rule says {{ledger_report_delta}}.">
       <figcaption>Left: the published ledger's online sales, with and without the promotion. Right: what the promotion added at each true lift (black) and what the report's constant-volume rule says (grey, dashed).</figcaption>
     </figure>
 

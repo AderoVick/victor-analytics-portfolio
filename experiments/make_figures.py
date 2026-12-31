@@ -87,11 +87,13 @@ def fig1_ledger() -> None:
     ax1.legend(loc="upper center", bbox_to_anchor=(.5, -.13), ncol=1)
 
     dm = pd.read_csv(RESULTS / "summary_decision.csv")
+    # the x axis is the lift set in the generator; whole units put the crossing slightly below 12.9%
+    be = float(json.loads((RESULTS / "key_numbers.json").read_text(encoding="utf-8"))["breakeven_base"])
     base = dm[dm.condition == "base"]
     truth = base[base.method == "did"].sort_values("lift")
     report = base[base.method == "report"].sort_values("lift")
     ax2.axhline(0, color=AXIS, lw=1)
-    ax2.axvline(100 * BREAK_EVEN, color=AXIS, lw=1, ls=(0, (3, 3)))
+    ax2.axvline(be, color=AXIS, lw=1, ls=(0, (3, 3)))
     ax2.plot(100 * truth.lift, truth.true_delta, color=INK, lw=LW, label="True effect (mean of simulated years)")
     ax2.plot(100 * report.lift, report.mean_estimate, label="The report's rule", **style("report"))
     lift = 100 * (PROMO_LIFT - 1)
@@ -101,9 +103,9 @@ def fig1_ledger() -> None:
                  textcoords="offset points", fontsize=8, color=INK)
     ax2.annotate(f"\u2212{-ledger['report_delta']:,.2f}", (lift, ledger["report_delta"]), xytext=(4, 7),
                  textcoords="offset points", fontsize=8, color=INK2)
-    ax2.text(100 * BREAK_EVEN + .6, ax2.get_ylim()[1], f"break-even\n{100 * BREAK_EVEN:.1f}%", color=INK2,
+    ax2.text(be + .6, ax2.get_ylim()[1], f"break-even\n{be:.1f}%", color=INK2,
              fontsize=8, va="top")
-    ax2.set_xlabel("True lift in promoted units (%)")
+    ax2.set_xlabel("Lift set in the generator (%)")
     ax2.set_ylabel("Change in net revenue (CU)")
     ax2.set_title("b  What the promotion added")
     ax2.legend(loc="upper center", bbox_to_anchor=(.5, -.2), ncol=1)
@@ -159,7 +161,7 @@ def fig3_decisions() -> None:
         ax.set_ylim(-3, 103)
         ax.set_yticks([0, 25, 50, 75, 100])
     for ax in axes[1]:
-        ax.set_xlabel("True lift in promoted units (%)")
+        ax.set_xlabel("Lift set in the generator (%)")
     for ax in axes[:, 0]:
         ax.set_ylabel("Years with the right answer (%)")
     handles, labels = axes[0, 0].get_legend_handles_labels()

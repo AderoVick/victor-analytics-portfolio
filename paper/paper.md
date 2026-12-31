@@ -13,7 +13,7 @@ Working paper · 31 December 2026 · Simulation study with known truth
 
 ## Abstract
 
-Retail revenue reports often include a "what if" control for discounts: cap the discount and see the revised revenue. Such scenarios usually hold the number of units fixed. That answers an accounting question, but not the one a manager is asking, which is whether a discount paid. I test an open-source retail revenue report on synthetic sales from its own data generator. I extended the generator so that every simulated year comes with the same year without its late-November online promotion, which makes the promotion's true effect known. On the report's published ledger, the promotion (12.5% off, 22% more units) added 462.55 currency units (CU) of net revenue, but the report's constant-volume rule said it cost 843.22. A rule that holds units fixed can never find that a discount paid, and in 75,200 simulated years it never did. I then compare four ways of answering the question from the sales ledger: before and after, a five-week comparison of online with retail sales, a full-year comparison with a term for the two weeks after the promotion, and a design that runs the promotion in two regions only. All four were close to the truth in the report's own generator, but three of them failed in some conditions. A busy week inflated the before-and-after estimate of a 22% lift to 55.4%. Customers moving from retail to online inflated the channel comparisons to 35.7%, so they said the promotion paid in almost every year, although it did not. A dip in the two weeks after the promotion fooled every method that stopped at the promotion week. Only the regional holdout was unbiased in every condition. However, its error was nearly three times that of the channel comparison, and it was right about whether a 22% lift paid in 71.1% of years. The report now asks how many units a capped line would lose and shows the loss at which a discount ceiling stops adding revenue. All data are synthetic.
+Retail revenue reports often include a "what if" control for discounts: cap the discount and see the revised revenue. Such scenarios usually hold the number of units fixed. That answers an accounting question, but not the one a manager is asking, which is whether a discount paid. I test an open-source retail revenue report on synthetic sales from its own data generator. I extended the generator so that every simulated year comes with the same year without its late-November online promotion, which makes the promotion's true effect known. On the report's published ledger, the promotion (12.5% off, 22% more units) added 462.55 currency units (CU) of net revenue. At its default setting, the report's scenario said instead that capping the promotion's discount at 5% would have raised net revenue by 549.50 CU, and the same constant-volume logic, comparing the promotion with routine discounts on the same units, says it cost 843.22 CU. A rule that holds units fixed can never find that a discount paid, and in 75,200 simulated years it never did. I then compare four ways of answering the question from the sales ledger: before and after, a five-week comparison of online with retail sales, a full-year comparison with a term for the two weeks after the promotion, and a design that runs the promotion in two regions only. In the report's own generator, the two channel comparisons and the holdout were close to the truth on average and before and after overstated the lift by 2.4 points, but three of the four failed badly in some conditions. A busy week inflated the before-and-after estimate of a 22% lift to 55.4%. Customers moving from retail to online inflated the channel comparisons to 35.7%, so they said the promotion paid in almost every year, although it did not. A dip in the two weeks after the promotion fooled every method that stopped at the promotion week. Only the regional holdout stayed close to the truth in every condition studied, although none of them tested its own assumptions. However, its error was nearly three times that of the five-week channel comparison, and it was right about whether a 22% lift paid in 71.1% of years. The report now asks how many units a capped line would lose and shows the loss at which a discount ceiling stops adding revenue. All data are synthetic.
 
 **Keywords** · price promotions, discount analysis, retail analytics, promotion evaluation, difference in differences, holdout design, channel switching, post-promotion dip, simulation study, revenue reporting
 
@@ -91,7 +91,7 @@ The break-even lift follows from the prices. A 12.5% discount must sell 14.3% mo
 
 ### 4.1 Simulated years
 
-Each simulated year is a pair: the year with the promotion and the same draws without it. A vectorised version of the generator produces the pairs quickly. A test confirms that, given the generator's own random draws, it reproduces the published ledger's daily totals, the true lift and the true effect exactly. The true lift took the values 22% (the report's), 0%, 10% and 35%, with 1,000 years for each condition, design and lift. A finer grid from 0% to 40% in steps of 2 points, with 300 years each, traces the decision curves. In all, the main study has 75,200 paired years. A sensitivity study adds 23,000 more (500 per setting). Seeds are fixed, and the full study runs in a few minutes on a laptop.
+Each simulated year is a pair: the year with the promotion and the same draws without it. A vectorised version of the generator produces the pairs quickly. A test confirms that, given the generator's own random draws, it reproduces the published ledger's daily totals, the true lift and the true effect exactly. The true lift took the values 22% (the report's), 0%, 10% and 35%, with 1,000 years for each condition, design and lift. A finer grid from 0% to 40% in steps of 2 points, with 300 years each, traces the decision curves. In all, the main study has 75,200 paired years. A sensitivity study adds 23,000 more (500 per setting and design). Seeds are fixed, and the full study runs in a few minutes on a laptop.
 
 ### 4.2 Conditions
 
@@ -105,7 +105,7 @@ In every condition the counterfactual year has the busy-season shocks and surge 
 
 ### 4.3 Methods
 
-**The report's rule.** The promotion's units are held fixed, and net revenue is compared with what the same units would have earned at the routine discounts. This is the report's scenario applied to the question of whether the promotion paid. On the ledger it gives −843.22 CU: the promotion's discounts (915.96 CU) minus the routine discounts the same units would otherwise have had (72.74 CU). Its error equals the net revenue that the promotion's extra units would have earned at the routine discounts, so it is right only when there are no extra units.
+**The report's rule.** The promotion's units are held fixed, and net revenue is compared with what the same units would have earned at the routine discounts. This is the report's scenario applied to the question of whether the promotion paid. On the ledger it gives −843.22 CU: the promotion's discounts (915.96 CU) minus the routine discounts the same units would otherwise have had (72.74 CU). When the promotion affects only its own lines in its own week, as in the report's generator, the rule's error equals the net revenue that the promotion's extra units would have earned at the routine discounts, so it is right only when there are no extra units. Under channel switching or a dip, the promotion also costs sales elsewhere or later, which the rule does not count either; those losses offset part of its error. The page itself, at its default 5% ceiling, compares the promotion with a 5% discount rather than with routine discounts, and reports that capping would have raised net revenue by 549.50 CU (Section 3.1). Both comparisons hold units fixed.
 
 The four estimators use only the daily totals that the report shows. Each fits a log-linear regression by ordinary least squares with a weekend term and a promotion-week term β. The estimated lift is exp(β) − 1, and the 95% interval uses t quantiles. The same regression on net revenue gives the change in net revenue: the observed promoted net revenue minus the counterfactual implied by the fit, Σ net × (1 − exp(−β)) over the promotion days.
 
@@ -122,7 +122,7 @@ The true lift is the promoted lines' gross sales with the promotion divided by t
 
 * the mean estimate and its bias and root mean squared error (RMSE), for the lift and for the change in net revenue;
 * the coverage of the 95% interval for the lift;
-* the share of years in which the interval excludes the break-even lift of 12.9%, so that the data settle the decision at the 95% level;
+* the share of years in which the interval excludes the published design's break-even lift of 12.9%, so that the data settle the decision at the 95% level;
 * the share of years in which the method gives the right answer to "did the promotion pay?", meaning that the sign of its estimated change in net revenue matches the sign of the true change.
 
 ### 4.5 Software
@@ -133,7 +133,7 @@ The study uses Python with NumPy (Harris et al. 2020), SciPy (Virtanen et al. 20
 
 ### 5.1 The published ledger
 
-On the ledger the report publishes, the report's rule and the truth disagree on the sign (Table 2, Figure 1). Holding units fixed, the promotion lowered net revenue by 843.22 CU. In fact it raised it by 462.55 CU. The difference, 1,305.77 CU, is the net revenue of the units the promotion added, at routine discounts.
+On the ledger the report publishes, the report's rule and the truth disagree on the sign (Table 2, Figure 1). Holding units fixed, the promotion lowered net revenue by 843.22 CU, and the page's default setting points the same way: it says a 5% cap on the promotion's discount would have added 549.50 CU. In fact it raised it by 462.55 CU. The difference, 1,305.77 CU, is the net revenue of the units the promotion added, at routine discounts.
 
 **Table 2.** The promotion on the published ledger: the truth from the generator, the report's rule and the three estimators that the published design allows. Changes in net revenue are in CU. "Paid?" is the sign of the change.
 
@@ -147,9 +147,9 @@ On the ledger the report publishes, the report's rule and the truth disagree on 
 
 All three estimators found that the promotion paid, and all three intervals for the lift excluded the break-even of 12.9%. Their estimates of the change in net revenue ranged from 423.25 to 583.81 CU, around the true 462.55. The full-year comparison found no dip after the promotion (an after-term estimate of −1.1%), which is correct for this generator.
 
-![Two panels. Left: daily online net revenue from late October to mid-December, with the promotion week shaded and a dashed line showing the same days without the promotion, 45 to 74 CU lower each day. Right: the change in net revenue against the true lift; the true effect rises through zero near 12.9% while the report's rule falls steadily below zero; the ledger's values, +462.55 and −843.22, are marked at 22%](../figures/fig1_ledger.png)
+![Two panels. Left: daily online net revenue from late October to mid-December, with the promotion week shaded and a dashed line showing the same days without the promotion, 45 to 74 CU lower each day. Right: the change in net revenue against the true lift; the true effect rises through zero near 12.7% while the report's rule falls steadily below zero; the ledger's values, +462.55 and −843.22, are marked at 22%](../figures/fig1_ledger.png)
 
-*Figure 1. (a) The published ledger's online net revenue around the promotion, and the same days without it. (b) The promotion's change in net revenue in the report's generator, as a function of the true lift (mean of simulated years), against the report's constant-volume rule. The dots mark the published ledger.*
+*Figure 1. (a) The published ledger's online net revenue around the promotion, and the same days without it. (b) The promotion's change in net revenue in the report's generator (mean of simulated years), as a function of the lift set in the generator, against the report's constant-volume rule. The dashed line marks where the true effect crosses zero. The dots mark the published ledger.*
 
 Figure 1b shows the general pattern. The report's rule is right only when the lift is zero, and then only because there are no extra units to miss. As the lift grows, the rule's answer becomes more negative, because a larger lift means more discounted units. The truth rises through zero at the break-even. The rule cannot say that any discount paid. In none of the 75,200 simulated years did it do so.
 
@@ -157,16 +157,20 @@ Figure 1b shows the general pattern. The report's rule is right only when the li
 
 Table 3 and Figure 2 show the estimates of a 22% lift under the four conditions.
 
-**Table 3.** Estimates of a 22% lift, 1,000 simulated years per row. Bias and RMSE are in percentage points of lift. The last column is the share of years whose 95% interval excludes the break-even lift of 12.9%.
+![Dot-and-range chart of lift estimates for four conditions and three methods. Most ranges sit around the true lift of 22%. Before and after under the busy season is far to the right, around 55.4%. The two channel comparisons under channel switching sit around 35.7%](../figures/fig2_lift.png)
+
+*Figure 2. Estimates of a 22% lift by condition and method: the mean and the 5th to 95th percentiles of 1,000 simulated years. The solid line is the true lift and the dashed line the break-even.*
+
+**Table 3.** Estimates of a 22% lift, 1,000 simulated years per row. Bias and RMSE are in percentage points of lift. The last column is the share of years whose 95% interval excludes the published design's break-even lift of 12.9%. Under channel switching the true break-even is 24.5%, so there the channel comparisons' high shares are confident wrong answers.
 
 | Condition | Method | Mean estimate (%) | Bias (points) | RMSE (points) | 95% interval covers the truth (%) | Interval excludes break-even (%) |
 |---|---|---:|---:|---:|---:|---:|
 | Report's generator | Before and after (online only) | 24.5 | +2.4 | 4.0 | 94.3 | 90 |
-|  | Online vs retail, five weeks | 22.3 | +0.3 | 4.3 | 94.9 | 58 |
+|  | Online vs retail, five weeks | 22.3 | +0.3 | 4.3 | 94.9 | 59 |
 |  | Online vs retail, full year with an after term | 22.2 | +0.1 | 4.0 | 94.4 | 68 |
 | Busy season | Before and after (online only) | 55.4 | +33.3 | 35.6 | 4.7 | 100 |
 |  | Online vs retail, five weeks | 22.0 | 0.0 | 4.3 | 95.1 | 55 |
-|  | Online vs retail, full year with an after term | 22.0 | 0.0 | 4.0 | 93.9 | 66 |
+|  | Online vs retail, full year with an after term | 22.0 | 0.0 | 4.0 | 93.9 | 67 |
 | Channel switching | Before and after (online only) | 24.5 | +2.4 | 4.0 | 94.5 | 91 |
 |  | Online vs retail, five weeks | 35.7 | +13.6 | 14.5 | 17.9 | 100 |
 |  | Online vs retail, full year with an after term | 35.7 | +13.6 | 14.3 | 9.8 | 100 |
@@ -174,28 +178,28 @@ Table 3 and Figure 2 show the estimates of a 22% lift under the four conditions.
 |  | Online vs retail, five weeks | 22.0 | −0.1 | 4.4 | 94.4 | 55 |
 |  | Online vs retail, full year with an after term | 21.9 | −0.2 | 4.1 | 94.8 | 66 |
 
-In the report's generator, both channel comparisons were unbiased, and their 95% intervals covered the true lift in 94.9% and 94.4% of years. Before and after overstated the lift by 2.4 points. The four weeks before the promotion include five days of October, when sales are seasonally lower than in November, and the regression has no term for this. Its estimates varied less from year to year, so its RMSE (4.0 points) was no worse than the channel comparisons'.
+In the report's generator, both channel comparisons were nearly unbiased, and their 95% intervals covered the true lift in 94.9% and 94.4% of years. Before and after overstated the lift by 2.4 points. The four weeks before the promotion include five days of October, when sales are seasonally lower than in November, and the regression has no term for this. Its estimates varied less from year to year, so its RMSE (4.0 points) was similar to the channel comparisons' (4.3 and 4.0).
 
-The busy season broke before and after. A 25% surge across all lines in the promotion week raised its mean estimate to 55.4%, and its interval covered the truth in only 4.7% of years. The channel comparisons were untouched. The shocks and the surge hit online and retail alike and cancel in the ratio. Channel switching broke the channel comparisons instead. When retail lost 10% of its units in the promotion week, the online-to-retail ratio rose for two reasons, and the estimated lift rose to 35.7%. Their intervals covered the truth in 17.9% and 9.8% of years. Before and after, which ignores retail, estimated the online lift as well as in the base condition. The pull-forward dip did not affect any lift estimate, since it comes after the promotion week.
+The busy season broke before and after. A 25% surge across all lines in the promotion week raised its mean estimate to 55.4%, and its interval covered the truth in only 4.7% of years. The channel comparisons were untouched, by construction: the shocks and the surge hit online and retail alike and cancel exactly in the ratio. Channel switching broke the channel comparisons instead. When retail lost 10% of its units in the promotion week, the online-to-retail ratio rose for two reasons, and the estimated lift rose to 35.7%. Their intervals covered the truth in 17.9% and 9.8% of years. Before and after, which ignores retail, estimated the online lift as well as in the base condition. The pull-forward dip did not affect any lift estimate, since it comes after the promotion week.
 
-Even an unbiased estimate rarely settled the decision. With the true lift at 22%, 9 points above the break-even, the five-week channel comparison's interval excluded the break-even in only 58% of years, and the full-year comparison's in 68%. One promotion week is little data. The intervals were about 17.7 points wide.
-
-![Dot-and-range chart of lift estimates for four conditions and three methods. Most ranges sit around the true lift of 22%. Before and after under the busy season is far to the right, around 55.4%. The two channel comparisons under channel switching sit around 35.7%](../figures/fig2_lift.png)
-
-*Figure 2. Estimates of a 22% lift by condition and method: the mean and the 5th to 95th percentiles of 1,000 simulated years. The solid line is the true lift and the dashed line the break-even.*
+Even a nearly unbiased estimate often failed to settle the decision. With the true lift at 22%, 9 points above the break-even, the five-week channel comparison's interval excluded the break-even in only 59% of years, and the full-year comparison's in 68%. One promotion week is little data. The intervals were about 17.7 points wide for the five-week comparison and 15.5 for the full-year comparison.
 
 ### 5.3 Did it pay?
 
-A manager needs the sign of the change in net revenue more than the size of the lift. Table 4 gives the share of years in which each method got the sign right, at four true lifts. Figure 3 shows the full range of lifts.
+A manager needs the sign of the change in net revenue more than the size of the lift. Table 4 gives the share of years in which each method got the sign right, at four lifts. Figure 3 shows the full range of lifts.
 
-**Table 4.** Share of simulated years (%) in which each method's change in net revenue has the same sign as the true change, by condition and true lift. The true effects are means over the simulated years, for the published design (all regions) and for the holdout design (two regions). Each method is judged against the truth for its own design.
+![Four small panels, one per condition, showing the share of years with the right answer against the lift set in the generator, from 0 to 40%. The report's rule is a step from 100% to 0% at the break-even. In the report's generator, the estimators dip towards 50% near the break-even and recover on both sides. Under the busy season, before and after is right in at most 7% of years below the break-even. Under channel switching, both channel comparisons are wrong in most years from about 6% to 22% lift. Under the dip, before and after and the five-week comparison fall to near 0% from about 20% lift, while the full-year comparison and the holdout stay near 100%](../figures/fig3_decisions.png)
 
-| Condition | True lift (%) | True effect, all regions (CU) | True effect, holdout (CU) | Report's rule | Before and after | Five weeks | Full year | Holdout |
+*Figure 3. Share of simulated years in which each method answers "did the promotion pay?" correctly, against the lift set in the generator (300 or 1,000 years per point). The dashed vertical line marks the true break-even lift in each condition. Under the pull-forward dip the promotion loses money at every lift shown.*
+
+**Table 4.** Share of simulated years (%) in which each method's change in net revenue has the same sign as the true change, by condition and the lift set in the generator. The true effects are means over the simulated years, for the published design (all regions) and for the holdout design (two regions). Each method is judged against the truth for its own design.
+
+| Condition | Lift (%) | True effect, all regions (CU) | True effect, holdout (CU) | Report's rule | Before and after | Five weeks | Full year | Holdout |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Report's generator | 0 | −655 | −425 | 100 | 100 | 100 | 96 | 77 |
 |  | 10 | −141 | −93 | 100 | 58 | 78 | 67 | 57 |
 |  | 22 | +471 | +306 | 0 | 100 | 99 | 87 | 71 |
-|  | 35 | +1,134 | +735 | 0 | 100 | 100 | 100 | 88 |
+|  | 35 | +1,134 | +735 | 0 | 100 | 100 | 100 | 89 |
 | Busy season | 0 | −822 | −533 | 100 | 7 | 100 | 98 | 78 |
 |  | 10 | −184 | −119 | 100 | 0 | 78 | 63 | 59 |
 |  | 22 | +586 | +380 | 0 | 100 | 98 | 91 | 75 |
@@ -215,15 +219,11 @@ A manager needs the sign of the change in net revenue more than the size of the 
 
 **Errors in the lift became wrong decisions.** In the busy season, before and after said that a promotion with no lift at all had paid in 92.8% of years. With channel switching, the true break-even rises to a lift of 24.5%, because the extra online units partly come from the stores. A 22% lift then loses 124 CU, but both channel comparisons said it paid in almost every year, as did before and after. With the pull-forward dip, the promotion lost money at every lift studied, 1,838 CU at a 22% lift. Before and after and the five-week comparison stop at the promotion week, so the larger the lift, the more often they said it paid; from a lift of 20%, they said so in nearly every year. The full-year comparison's after term caught the dip and was right in 100.0% of years.
 
-**Precision has a price.** The full-year comparison and the holdout look beyond the promotion week, and that costs precision when there is nothing to find. In the report's generator, the full-year comparison's error in the change in net revenue (RMSE 418 CU) was about twice the five-week comparison's (204 CU), because it also estimates an after effect. The holdout's error was nearly three times as large (582 CU). It promotes in only two regions and compares their total sales, which are noisier than the online sales alone. As a result it was right about a 22% lift in only 71.1% of years, and in at least 58% of years at lifts at least 5 points from the break-even. In exchange, it was the only method that stayed close to the truth under all four conditions.
-
-![Four small panels, one per condition, showing the share of years with the right answer against the true lift from 0 to 40%. The report's rule is a step from 100% to 0% at the break-even. In the report's generator, the estimators dip towards 50% near the break-even and recover on both sides. Under the busy season, before and after is right in at most 7% of years below the break-even. Under channel switching, both channel comparisons are wrong in most years from about 6% to 22% lift. Under the dip, before and after and the five-week comparison fall to 0% above about 15% lift, while the full-year comparison and the holdout stay near 100%](../figures/fig3_decisions.png)
-
-*Figure 3. Share of simulated years in which each method answers "did the promotion pay?" correctly, against the true lift (300 or 1,000 years per point). The dashed vertical line marks the true break-even lift in each condition. Under the pull-forward dip the promotion loses money at every lift shown.*
+**Precision has a price.** The full-year comparison and the holdout look beyond the promotion week, and that costs precision when there is nothing to find. In the report's generator, the full-year comparison's error in the change in net revenue (RMSE 418 CU) was about twice the five-week comparison's (204 CU), because it also estimates an after effect. The holdout's error was nearly three times as large (582 CU). It promotes in only two regions and compares their total sales, which are noisier than the online sales alone. Because its true effect is also smaller (306 CU against 471), its error relative to the effect was about 4.4 times the five-week comparison's. As a result it was right about a 22% lift in only 71.1% of years, and in at least 58% of years at lifts at least 5 points from the break-even. In exchange, it was the only method that stayed close to the truth under all four conditions, none of which tested its own assumptions (Section 7).
 
 ### 5.4 How strong must a problem be?
 
-The conditions in Sections 5.2 and 5.3 have one size each. The sensitivity study varies each one separately at the report's lift of 22%: a surge of 0, 5, 10, 15, 20, 25, 30, 40, 50%, channel switching of 0, 5, 10, 15, 20, 25, 30%, and dips of the same sizes. Table 5 and Figure 4 show the results.
+The conditions in Sections 5.2 and 5.3 have one size each. The sensitivity study varies each one separately at the report's lift of 22%: a surge of 0, 5, 10, 15, 20, 25, 30, 40, 50%, channel switching of 0, 5, 10, 15, 20, 25, 30%, and dips of the same sizes. The surge runs vary the surge alone, without the busy season's daily shocks. Table 5 and Figure 4 show the results.
 
 **Table 5.** Share of years (%) with the right answer about whether a 22% lift paid, as one condition is strengthened, 500 years per row and design. The true effect is for the published design. The holdout is judged against its own design's truth.
 
@@ -242,9 +242,9 @@ The conditions in Sections 5.2 and 5.3 have one size each. The sensitivity study
 |  | 15% | −1,833 | 100 | 0 | 3 | 100 | 96 |
 |  | 30% | −4,133 | 100 | 0 | 1 | 100 | 100 |
 
-The before-and-after error grew steadily with the surge, from 14.8 points of lift at a 10% surge to 64.8 points at 50%. Because the promotion paid at every surge, its decisions stayed right, but it overstated the gain by up to 32.1% of the promotion week's net revenue. Channel switching of about 8% was enough to turn the promotion's true effect negative. From 10% switching on, both channel comparisons said it paid in virtually every year. A dip of about 3% for two weeks erased the promotion's gain. From 10% on, before and after and the five-week comparison were wrong in nearly every year. The full-year comparison stayed unbiased under the surge and the dip but not under switching. The holdout's mean error stayed within 2% of the promotion week's net revenue under every setting.
+The before-and-after error grew steadily with the surge, from 14.8 points of lift at a 10% surge to 64.8 points at 50%. Because the promotion paid at every surge, its decisions stayed right, but it overstated the gain by up to 32.1% of the promotion week's net revenue. Channel switching of about 8% was enough to turn the promotion's true effect negative. From 10% switching on, both channel comparisons said it paid in virtually every year. A dip of about 3% for two weeks erased the promotion's gain. From 5% on, before and after and the five-week comparison were wrong in nearly every year. The full-year comparison stayed close to unbiased under the surge and the dip but not under switching. The holdout's mean error stayed within 2% of the promotion week's net revenue under every setting.
 
-![Three panels showing each method's mean error, as a share of the promotion week's net revenue, against the strength of a surge, of channel switching and of a dip. The holdout stays at zero in all three. The channel comparisons stay at zero under the surge and the dip but climb steeply with switching. Before and after climbs in all three. The report's rule starts at about −20.4% and moves with switching and the dip because the truth falls. Shading marks where the promotion truly loses money](../figures/fig4_sensitivity.png)
+![Three panels showing each method's mean error, as a share of the promotion week's net revenue, against the strength of a surge, of channel switching and of a dip. The holdout stays near zero in all three. Both channel comparisons stay near zero under the surge and climb steeply with switching. Under the dip, the full-year comparison stays near zero while the five-week comparison climbs steeply. Before and after climbs in all three. The report's rule starts at about −20.4% and moves with switching and the dip because the truth falls. Shading marks where the promotion truly loses money](../figures/fig4_sensitivity.png)
 
 *Figure 4. Mean error of each method's change in net revenue, as a share of the promotion week's net revenue, as one condition is strengthened at a true lift of 22%. Shading marks the settings in which the promotion truly loses money. The two channel comparisons overlap under switching.*
 
@@ -260,9 +260,9 @@ Five practical points follow, with the caveat that they come from one synthetic 
 
 1. **Do not read a constant-volume discount scenario as an answer to whether the discount paid.** It can only say that discounts cost money. Ask instead how many units a smaller discount would lose, and compare that with the break-even loss.
 2. **Work out the break-even lift before the promotion.** At list prices, a discount of d must sell 1/(1 − d) − 1 more units to keep revenue: 14.3% for 12.5% off. With costs, the bar is higher.
-3. **Compare with a series that the promotion does not touch, and check that it really does not.** Another channel removes seasonal and busy-week shocks that fool before-and-after comparisons, but only if customers do not move between the channels. If store sales fell during an online promotion, the comparison overstates the gain.
+3. **Compare with a series that the promotion does not touch, and check that it really does not.** Another channel removes seasonal and busy-week shocks that fool before-and-after comparisons, as long as those shocks hit both channels alike and customers do not move between the channels. If store sales fell during an online promotion, the comparison overstates the gain.
 4. **Look at the weeks after the promotion.** A dip after the promotion can erase the gain. Methods that stop at the promotion week cannot see it.
-5. **Hold out regions or stores when possible, and plan for enough data.** A holdout was the only design that was robust to every condition here, but one week in two regions was not enough to give a reliable answer for a promotion 9 points above break-even. More regions, longer promotions or several promotions pooled together would be needed (Lewis and Rao 2015; Kohavi, Tang and Xu 2020).
+5. **Hold out regions or stores when possible, and plan for enough data.** A holdout was the only design that was robust to every condition studied here, but one week in two regions was not enough to give a reliable answer for a promotion 9 points above break-even. More regions, longer promotions or several promotions pooled together would be needed (Lewis and Rao 2015; Kohavi, Tang and Xu 2020).
 
 ## 7. Limitations
 
@@ -270,11 +270,13 @@ The data are synthetic, from one simple generator. Effects are multiplicative an
 
 The estimators are deliberately simple: ordinary least squares on daily totals, with standard errors that ignore serial correlation. Their intervals happened to have close to nominal coverage here, because the generator's noise is independent from day to day, apart from the busy-season shocks, which cancel in the ratios. On real data, serial correlation (Newey and West 1987; Bertrand, Duflo and Mullainathan 2004) and the small number of treated regions (Conley and Taber 2011) would call for more careful inference. Richer methods, such as synthetic controls or structural time-series models (Abadie, Diamond and Hainmueller 2010; Brodersen et al. 2015), may do better than these. The holdout assumes that the promotion does not spill across regions, for example through online orders delivered elsewhere.
 
+Some of the robustness results hold by construction. The busy-season shocks and surge are the same in both channels and in every region, so the ratio methods cancel them exactly; shocks that differed between channels or regions would bias the channel comparisons and the holdout too. The full-year comparison's after term covers exactly the two weeks of the simulated dip, so a longer dip would partly escape it. And no condition tests the holdout's own assumptions, such as shocks that hit the promoted regions but not the others, or spillover between regions.
+
 Finally, the report's default scenario caps the promotion at the routine 5% rather than removing it. The generator does not specify how many units a 5% discount would sell, so the study compares the promotion only with its absence.
 
 ## 8. Conclusion
 
-A sales report's discount scenario that holds units fixed answers an accounting question. Read as an answer to whether a discount paid, it is wrong in a predictable direction. On the report's own ledger, it turned a gain of 462.55 CU into a loss of 843.22 CU. Estimators that compare the promoted sales with a stand-in for the counterfactual can do much better, but each fails under a condition that is common in retail. Before and after is fooled by a busy week, a channel comparison by customers who switch channels, and any method that stops at the promotion week by a later dip. A holdout design avoided all three, at the cost of precision. The report now asks how many units a smaller discount would lose and shows the break-even, so its scenario no longer answers a question it cannot answer.
+A sales report's discount scenario that holds units fixed answers an accounting question. Read as an answer to whether a discount paid, it is wrong in a predictable direction. On the report's own ledger, that logic turned a gain of 462.55 CU into a loss of 843.22 CU, and the page's default setting said a smaller discount would have added 549.50 CU. Estimators that compare the promoted sales with a stand-in for the counterfactual can do much better, but three of the four fail under a condition that is common in retail. Before and after is fooled by a busy week, a channel comparison by customers who switch channels, and any method that stops at the promotion week by a later dip. A holdout design avoided all three traps here, at the cost of precision, though this study did not test its own assumptions. The report now asks how many units a smaller discount would lose and shows the break-even, so its scenario no longer answers a question it cannot answer.
 
 ## Data and code availability
 
