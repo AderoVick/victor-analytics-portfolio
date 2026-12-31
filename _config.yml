@@ -1,9 +1,10 @@
 # Supply page metadata while keeping powerbi/README.md as the guide source.
 title: Evenfield Analytics
 # The paper's sources and the study's scripts and outputs are not pages. paper.template.md
-# holds {{placeholders}} that Jekyll would try to render, so these folders stay out of the site.
+# holds {{placeholders}} that Jekyll would try to render, so exclude the exact sources. A bare paper prefix also hides paper.html and paper.pdf.
 exclude:
-  - paper
+  - paper/paper.md
+  - paper/paper.template.md
   - site
   - experiments
   - results
